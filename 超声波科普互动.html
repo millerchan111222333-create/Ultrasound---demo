@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>01 机械作用 · 超声波互动实验</title>
+<style>
+:root{--paper:#f3f5ed;--ink:#153e37;--muted:#53786b;--dark:#102d2b;--sage:#a4c59b;--orange:#eaa679;--tissue:#dce8d8;--line:#d4ded0;--white:#fcfdf9;--on-dark:#eff2df;--soft-dark:#adc2af;--panel-line:#35524b;--accent:#a64e28;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}button{transition:background .16s}button:hover:not(:disabled){background-color:#e4ebdf}.page{max-width:1480px;margin:auto;padding:0 48px 24px}.masthead{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.identity{display:flex;gap:12px;align-items:center;font-weight:700;font-size:16px}.identity svg{width:28px;height:28px}.edition{font-size:12px;color:var(--muted)}.mobile-directory{display:none}.route{display:grid;grid-template-columns:3fr 4fr;padding:20px 0 18px;gap:28px;border-bottom:1px solid var(--line)}.route-group-title{font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:9px}.route-items{display:flex;gap:6px}.station{flex:1;display:flex;align-items:center;gap:9px;text-decoration:none;background:transparent;border:0;border-radius:10px;text-align:left;color:var(--muted);padding:11px 10px;min-height:46px;white-space:nowrap;font-size:12px}.station b{font:16px Consolas,monospace;font-weight:400}.station[aria-current=step]{background:var(--ink);color:var(--white)}.station:disabled{color:#718175}.station[aria-current=step]:hover{background:var(--ink)}.station .status{font-size:9px;margin-left:auto}.station.demo{border:1px solid var(--line)}.hero{display:flex;align-items:end;justify-content:space-between;gap:28px;padding:28px 0 24px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:8px}h1{font-size:clamp(28px,3vw,40px);font-weight:650;letter-spacing:-.035em;line-height:1.35}.hero-note{font-size:13px;line-height:1.9;max-width:260px;color:var(--muted)}.experiment{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px}.stage{min-width:0;border-radius:22px;background:var(--dark);color:var(--on-dark);padding:24px 26px 20px;box-shadow:0 12px 28px #102d2b0b}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.stage-head h2{font-size:16px;font-weight:600}.live{font-size:11px;color:var(--soft-dark);display:flex;gap:7px;align-items:center;white-space:nowrap}.live i{width:6px;height:6px;border-radius:50%;background:var(--sage)}.live.paused i{background:var(--orange)}.field{position:relative;background:#eaa67908;border:1px solid #eaa67980;border-radius:15px;padding:13px 14px 10px;transition:border-color .25s,box-shadow .25s}.experiment.adjusting .field{border-color:var(--orange);box-shadow:0 0 0 3px #eaa67926}.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--orange)}.field-top .direction{color:var(--soft-dark)}canvas{display:block;width:100%}#medium{height:230px}.legend{display:flex;gap:18px;align-items:center;font-size:10px;color:var(--soft-dark);flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--sage);display:inline-block}.dot.orange{background:var(--orange)}.mark{height:12px;border-left:1px dashed var(--soft-dark)}.tracking{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:16px;padding:15px 0 8px}.tracking h3{font-size:13px;color:var(--orange);font-weight:500;margin-bottom:6px}.tracking p{font-size:11px;line-height:1.7;color:var(--soft-dark)}#tracker{height:94px}.stage-footer{border-top:1px solid var(--panel-line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.switch{display:flex;align-items:center;gap:8px;color:var(--soft-dark);font-size:11px;min-height:36px;cursor:pointer}.switch input{width:16px;height:16px;accent-color:var(--sage);margin:0}.play{border:1px solid var(--panel-line);border-radius:30px;background:transparent;color:var(--on-dark);padding:10px 16px;min-width:98px;font-size:12px}.play:hover:not(:disabled){background:var(--panel-line)}.control{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px}.control-top{font-size:14px;color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}.control-top small{font-size:10px;font-weight:400;color:var(--muted)}.value{display:flex;align-items:baseline;gap:8px;margin-top:22px;color:var(--accent)}.value output{font:68px/1 Consolas,monospace;letter-spacing:-.06em}.value span{font-size:12px;color:var(--muted)}.scale-help{color:var(--muted);font-size:11px;margin:12px 0 18px;line-height:1.6}input[type=range]{display:block;width:100%;height:40px;margin:0;appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:linear-gradient(to right,var(--accent) var(--progress,55%),var(--line) var(--progress,55%))}input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9.5px;border:4px solid var(--white);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}input[type=range]::-moz-range-track{height:7px;border-radius:5px;background:var(--line)}input[type=range]::-moz-range-progress{height:7px;background:var(--accent)}input[type=range]::-moz-range-thumb{width:18px;height:18px;border:4px solid var(--white);border-radius:50%;background:var(--accent)}.ticks{display:flex;justify-content:space-between;color:var(--muted);font:10px Consolas,monospace}.presets{display:flex;gap:7px;margin-top:22px}.presets button{flex:1;min-height:38px;padding:8px 5px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:transparent;font-size:12px}.presets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}.guide{padding-top:24px;margin-top:24px;border-top:1px solid var(--line)}.guide h3{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:14px}.guide p{font-size:13px;line-height:1.85}.guide p+p{margin-top:10px}.guide b{font-weight:500;color:var(--accent)}.reset{margin-top:auto;text-align:right;padding-top:20px}.reset button{background:none;border:0;font-size:12px;color:var(--muted);padding:10px 0;text-decoration:underline;text-underline-offset:4px}.insight{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:24px 0}.insight-label{padding-top:4px;color:var(--muted);font-size:12px}.insight h2{font-size:19px;font-weight:600;line-height:1.6;margin-bottom:5px}.insight p{font-size:13px;line-height:1.9;color:var(--muted)}.next{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line)}.next p{font-size:13px;color:var(--muted);line-height:1.8}.next strong{display:block;font-size:17px;font-weight:500;color:var(--ink);margin-bottom:2px}.next button{background:none;border:1px solid var(--line);padding:12px 16px;border-radius:10px;color:var(--muted);font-size:12px;white-space:nowrap}.footer{padding-top:17px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.8;display:flex;align-items:start;justify-content:space-between;gap:22px}.footer>p{max-width:730px}.footer details{max-width:450px}.footer summary{cursor:pointer;white-space:nowrap}.footer details p{margin-top:10px;font-size:11px}.directory{border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:calc(100% - 32px);max-height:85dvh;background:var(--paper);color:var(--ink)}.directory::backdrop{background:#102d2bb0}.directory header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.directory h2{font-size:20px}.directory header button{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:20px;color:var(--ink)}.directory .route-items{display:flex;flex-direction:column}.directory .route-group+.route-group{margin-top:20px}.directory .station{width:100%;min-height:44px}.directory-note{font-size:11px;line-height:1.7;color:var(--muted);margin-top:16px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:801px) and (max-width:1150px){.page{padding:0 28px 24px}.route{gap:12px}.station{padding:10px 5px;gap:5px;font-size:11px}.station b{font-size:13px}.station .status{display:none}.experiment{grid-template-columns:minmax(0,1fr) 280px;gap:16px}.stage{padding:22px 20px}.control{padding:22px}}
+@media(max-width:800px){.page{padding:0 18px calc(170px + env(safe-area-inset-bottom))}.masthead{height:60px}.identity{font-size:14px;gap:8px}.identity svg{width:23px;height:23px}.edition,.route{display:none}.mobile-directory{display:block;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);font-size:11px;padding:9px 12px;min-height:36px}.hero{padding:22px 0 18px;display:block}.eyebrow{font-size:10px;margin-bottom:7px}h1{font-size:29px}.hero-note{font-size:12px;max-width:none;margin-top:10px;line-height:1.7}.experiment{display:block}.stage{padding:18px 16px 16px;border-radius:18px}.stage-head{margin-bottom:14px}.stage-head h2{font-size:14px}.live{font-size:10px}.field{padding:11px 10px 10px;border-radius:12px}.field-top{font-size:9px;gap:8px}#medium{height:177px}.legend{font-size:9px;gap:12px}.tracking{grid-template-columns:1fr 1.15fr;gap:8px;padding:10px 0 4px}.tracking h3{font-size:12px}.tracking p{font-size:10px}#tracker{height:86px}.stage-footer{padding-top:10px}.control{padding:18px;margin-top:14px;border-radius:16px}.dial{position:fixed;bottom:0;left:0;width:100%;z-index:5;background:var(--white);border-top:1px solid #cbb8a5;box-shadow:0 -5px 24px #102d2b13;padding:12px max(22px,calc((100vw - 620px)/2)) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}.control-top{font-size:13px;display:block}.control-top small{display:block;font-size:10px;margin-top:5px}.value{margin:0;gap:6px;justify-content:flex-end}.value output{font-size:36px}.value span{font-size:10px}.range-wrap{grid-column:1/-1}.scale-help{display:none}.presets{margin:0;gap:10px}.presets button{min-height:40px}.guide{display:none}.reset{padding-top:4px}.reset button{padding:10px 0 0}.insight{grid-template-columns:1fr;gap:6px;padding:22px 0}.insight-label{font-size:11px;padding:0}.insight h2{font-size:18px}.insight p{font-size:12px}.next{padding:18px 0;display:block}.next p{font-size:12px}.next strong{font-size:16px}.next button{margin-top:12px}.footer{display:block;font-size:10px}.footer details{margin-top:10px}.directory .route-group-title{font-size:11px}}
+@media(max-width:359px){.page{padding-left:12px;padding-right:12px}.stage{padding-left:12px;padding-right:12px}h1{font-size:26px}.field-top{font-size:8px}.legend{gap:8px;font-size:8px}.tracking{grid-template-columns:1fr 1fr}.tracking p{font-size:9px}.identity{font-size:12px}.mobile-directory{font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.mechanical-switches{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.mechanical-wave-note{font-size:10px;line-height:1.8;color:var(--soft-dark);margin:9px 0 0}.mechanical-wave-mark{width:16px;height:2px;display:inline-block;background:var(--sage)}#mechanical-wave-legend[hidden]{display:none}
+@media(max-width:800px){.mechanical-switches{gap:10px}.mechanical-switches .switch{font-size:10px;gap:5px}.mechanical-switches input{width:14px;height:14px}.mechanical-wave-note{font-size:9px;margin-top:6px}.page:has(#mechanical-wave) .stage-footer{gap:8px}.page:has(#mechanical-wave) .legend{gap:9px}.page:has(#mechanical-wave) .play{min-width:78px;padding-inline:11px}}
+
+.mode-picker{display:flex;gap:6px;padding:4px;border:1px solid var(--panel-line);border-radius:12px;margin-bottom:14px}.mode-picker button{flex:1;border:0;background:transparent;color:var(--soft-dark);border-radius:8px;padding:11px 8px;font-size:13px;min-height:44px}.mode-picker button small{font-size:10px;margin-left:8px;opacity:.85}.mode-picker button[aria-pressed=true]{background:var(--tissue);color:var(--ink)}.mode-picker button:hover:not([aria-pressed=true]){background:var(--panel-line);color:var(--on-dark)}#bubble{height:240px}#bubble-trace{height:94px}.mode-note{font-size:11px;line-height:1.8;color:var(--muted);border-left:2px solid var(--orange);padding-left:11px;margin-top:20px}.next .next-link{display:inline-block;text-decoration:none;border-radius:10px;padding:13px 18px;background:var(--ink);color:var(--white);font-size:12px;white-space:nowrap}.back-link{display:inline-block;font-size:12px;color:var(--muted);margin-bottom:10px}.stage h2:focus{outline:none}.route .station:not(:disabled):not([aria-current=step]):hover{background:var(--line)}[hidden]{display:none!important}
+@media(max-width:800px){#bubble{height:185px}#bubble-trace{height:80px}.mode-picker{margin-bottom:12px}.mode-picker button{font-size:12px;padding:8px 4px}.mode-picker button small{display:block;margin:4px 0 0;font-size:9px}.mode-note{margin-top:12px;font-size:10px}.next .next-link{margin-top:12px}.bubble-tracking{grid-template-columns:1fr 1.2fr}.bubble-tracking p{font-size:9px}.page:has(#bubble) .hero{padding-top:18px;padding-bottom:16px}.page:has(#bubble) .hero-note{margin-top:7px;font-size:11px}}
+
+#thermal{height:275px}#heat-trace{height:100px}.thermal-legend{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--soft-dark);font-size:10px}.heat-key{display:inline-block;width:78px;height:6px;border-radius:4px;background:linear-gradient(90deg,#dce8d8,#eaa679,#bd603b)}.source-toggle{font-size:12px;padding:10px 13px;min-height:38px;border:1px solid #d1a47f;border-radius:25px;color:var(--orange);background:transparent}.source-toggle:hover:not(:disabled){background:#eaa67918}.source-toggle[aria-pressed=false]{color:var(--on-dark);border-color:var(--panel-line)}.cooling-control{margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}.cooling-control h3{font-size:12px;font-weight:500;margin-bottom:12px;color:var(--muted)}.cooling-picker{display:flex;gap:6px}.cooling-picker button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted);background:transparent;padding:8px 4px}.cooling-picker button[aria-pressed=true]{color:var(--white);background:var(--ink);border-color:var(--ink)}.cooling-control p{font-size:10px;line-height:1.8;color:var(--muted);margin-top:10px}.thermal-tracking h3{line-height:1.6}
+@media(max-width:800px){#thermal{height:210px}#heat-trace{height:84px}.thermal-tracking{grid-template-columns:1fr 1.25fr}.thermal-tracking p{font-size:9px}.source-toggle{font-size:11px;padding:10px;min-height:40px}.cooling-control{margin-top:16px;padding-top:16px}.cooling-control h3{margin-bottom:10px}.cooling-picker button{min-height:44px}.page:has(#thermal) .hero{padding-top:18px;padding-bottom:16px}.page:has(#thermal) .hero-note{font-size:11px;margin-top:7px}}
+
+.frequency-row{padding:8px 14px 7px;margin-bottom:12px}.frequency-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--soft-dark)}.frequency-row-head strong{font:21px Consolas,monospace;color:var(--sage)}.frequency-row-head small{font:10px Consolas,monospace}.frequency-field .frequency-row-head,.frequency-field .frequency-row-head strong{color:var(--orange)}#frequency-reference,#frequency-variable{height:148px}.frequency-caption{font-size:10px;line-height:1.8;color:var(--soft-dark);margin:14px 0 12px}.frequency-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.frequency-metrics span{display:block;color:var(--muted);font-size:10px;line-height:1.7}.frequency-metrics strong{display:block;font:27px Consolas,monospace;margin-top:8px}.switch:has(input:disabled){opacity:.6}
+@media(max-width:800px){#frequency-reference,#frequency-variable{height:118px}.frequency-row{padding:6px 10px;margin-bottom:10px}.frequency-row-head{font-size:10px}.frequency-row-head strong{font-size:18px}.frequency-row-head small{font-size:9px}.frequency-caption{font-size:9px;margin-top:10px;margin-bottom:10px}.frequency-metrics{margin-top:15px;padding-top:15px}.frequency-metrics strong{font-size:24px}.page:has(#frequency-input) .hero{padding-top:18px;padding-bottom:16px}.page:has(#frequency-input) .hero-note{margin-top:7px;font-size:11px}}
+
+.intensity-row{border:1px solid transparent;padding:8px 14px 7px;margin-bottom:12px}.intensity-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--soft-dark)}.intensity-row-head strong{font:19px Consolas,monospace;color:var(--sage)}.intensity-row-head small{font:10px Consolas,monospace}.intensity-field .intensity-row-head,.intensity-field .intensity-row-head strong{color:var(--orange)}#reference,#variable{height:175px}.intensity-caption{font-size:10px;line-height:1.8;color:var(--soft-dark);margin:14px 0 12px}.intensity-switches{display:flex;gap:16px;flex-wrap:wrap}.intensity-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.intensity-metrics span{display:block;color:var(--muted);font-size:10px;line-height:1.7}.intensity-metrics strong{display:block;font:27px Consolas,monospace;margin-top:8px}
+@media(max-width:800px){#reference,#variable{height:136px}.intensity-row{padding:6px 10px;margin-bottom:10px}.intensity-row-head{font-size:10px}.intensity-row-head strong{font-size:16px}.intensity-row-head small{font-size:9px}.intensity-caption{font-size:9px;margin:10px 0}.intensity-switches{gap:8px}.intensity-switches .switch{font-size:10px;gap:5px}.intensity-metrics{margin-top:15px;padding-top:15px}.intensity-metrics strong{font-size:24px}.page:has(#intensity) .hero{padding-top:18px;padding-bottom:16px}.page:has(#intensity) .hero-note{margin-top:7px;font-size:11px}}
+@media(max-width:359px){.page:has(#intensity) .stage-footer{gap:6px}.intensity-switches{gap:4px}.intensity-switches .switch{font-size:9px}.page:has(#intensity) .play{min-width:78px;padding-inline:10px}}
+
+.duty-row{border:1px solid transparent;padding:10px 14px;margin-bottom:10px}.duty-field{padding:10px 14px}.duty-row-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--soft-dark);font-size:12px}.duty-row-head strong{font:24px Consolas,monospace;color:var(--sage)}.duty-row-head small{font-size:12px;margin-left:3px}.duty-field .duty-row-head,.duty-field strong{color:var(--orange)}.duty-cycle{height:15px;background:var(--panel-line);position:relative;border-radius:4px;margin-top:10px;overflow:hidden}.duty-on{height:100%;width:100%;background:var(--sage)}.variable-cycle .duty-on{width:50%;background:var(--orange)}.duty-cursor{position:absolute;inset:0 auto 0 0;width:2px;background:var(--white);box-shadow:0 0 0 1px var(--dark)}.duty-cycle-note{display:flex;justify-content:space-between;gap:6px;color:var(--soft-dark);font-size:10px;margin-top:6px}.duty-field .duty-cycle-note>span:first-child{color:var(--orange)}#duty-reference,#duty-variable{height:126px}.duty-caption{font-size:10px;line-height:1.8;color:var(--soft-dark);margin:12px 0}.duty-energy{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.duty-energy>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}.duty-energy span{font-size:10px;color:var(--muted)}.duty-energy strong{font:25px Consolas,monospace;color:var(--accent)}.duty-energy-track{height:7px;border-radius:6px;overflow:hidden;background:var(--line);margin:12px 0}.duty-energy-track i{display:block;height:100%;width:50%;background:var(--accent)}.duty-energy p{font-size:10px;color:var(--muted);line-height:1.7}.page:has(#duty-input) p{text-wrap:pretty}
+@media(max-width:800px){.page:has(#duty-input) .hero{padding-top:18px;padding-bottom:16px}.page:has(#duty-input) .hero-note{font-size:11px;margin-top:7px}.duty-row,.duty-field{padding:7px 10px}.duty-row{margin-bottom:8px}.duty-row-head{font-size:10px}.duty-row-head strong{font-size:20px}.duty-cycle{height:12px;margin-top:7px}.duty-cycle-note{font-size:9px}#duty-reference,#duty-variable{height:105px}.duty-caption{font-size:9px;margin:9px 0}.duty-energy{padding-top:14px;margin-top:14px}.page:has(#duty-input) .presets button{font-size:11px}}
+
+.pulse-row{border:1px solid transparent;padding:10px 14px;margin-bottom:10px}.pulse-field{padding:10px 14px}.pulse-row-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--soft-dark);font-size:12px}.pulse-row-head strong{font:24px Consolas,monospace;color:var(--sage)}.pulse-row-head small{font:10px "Microsoft YaHei",sans-serif;margin-left:5px}.pulse-field .pulse-row-head,.pulse-field strong{color:var(--orange)}.pulse-window{height:15px;background:var(--panel-line);position:relative;border-radius:4px;margin-top:10px;overflow:hidden}.pulse-segments{display:flex;height:100%}.pulse-segments>span{flex:1;background:linear-gradient(to right,var(--sage) 50%,transparent 50%)}.pulse-field .pulse-segments>span{background:linear-gradient(to right,var(--orange) 50%,transparent 50%)}.pulse-cursor{position:absolute;inset:0 auto 0 0;width:2px;background:var(--white);box-shadow:0 0 0 1px var(--dark)}.pulse-window-note{display:flex;justify-content:space-between;gap:6px;color:var(--soft-dark);font-size:10px;margin-top:6px}.pulse-field .pulse-window-note>span:first-child{color:var(--orange)}#pulse-reference,#pulse-variable{height:126px}.pulse-caption{font-size:10px;line-height:1.8;color:var(--soft-dark);margin:12px 0}.pulse-metrics{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.pulse-metrics>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.pulse-metrics>div+div{margin-top:12px}.pulse-metrics span{font-size:10px;color:var(--muted)}.pulse-metrics strong{font:25px Consolas,monospace;color:var(--accent);white-space:nowrap}.pulse-metrics small{font:11px Consolas,monospace;color:var(--muted)}.pulse-metrics p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:12px}.page:has(#pulse-input) p{text-wrap:pretty}
+@media(max-width:800px){.page:has(#pulse-input) .hero{padding-top:18px;padding-bottom:16px}.page:has(#pulse-input) .hero-note{font-size:11px;margin-top:7px}.page:has(#pulse-input) h1{font-size:clamp(23px,6.4vw,29px)}.pulse-row,.pulse-field{padding:7px 10px}.pulse-row{margin-bottom:8px}.pulse-row-head{font-size:10px}.pulse-row-head strong{font-size:20px}.pulse-row-head small{font-size:9px}.pulse-window{height:12px;margin-top:7px}.pulse-window-note{font-size:9px}#pulse-reference,#pulse-variable{height:105px}.pulse-caption{font-size:9px;margin:9px 0}.pulse-metrics{padding-top:14px;margin-top:14px}.pulse-metrics strong{font-size:23px}.page:has(#pulse-input) .presets button{font-size:11px}.page:has(#pulse-input) .value span{font-size:9px}}
+
+.compare-legend{display:flex;gap:16px;font-size:10px;color:var(--soft-dark);margin:0 0 18px}.compare-legend span{display:flex;gap:6px;align-items:center}.compare-legend span:last-child{margin-left:auto}.compare-legend i{display:inline-block;width:12px;height:9px;background:var(--sage)}.compare-legend span:nth-child(2) i{background:transparent;border:1px solid var(--soft-dark)}.block-row{padding:14px;border:1px solid transparent;border-radius:14px;margin-bottom:14px;--block-color:var(--sage)}#block-row-b{--block-color:var(--orange)}.block-row.selected{border-color:var(--block-color);background:#eaa67908}.block-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;color:var(--block-color);font-size:12px}.block-select{background:transparent;border:0;color:var(--block-color);font:700 16px Consolas,"Microsoft YaHei",sans-serif;padding:0;min-height:32px}.block-select span{font:10px "Microsoft YaHei",sans-serif;margin-left:8px}.block-select:hover:not(:disabled){background:var(--panel-line)}.block-track{height:64px;position:relative;border:1px solid var(--panel-line);background:linear-gradient(90deg,transparent calc(100% - 1px),#35524b 0);background-size:25% 100%;overflow:hidden}.block-segments{display:flex;height:100%}.block-segments>span{display:block;flex:1;min-width:0;position:relative}.block-segments>span>i{display:block;background:var(--block-color);height:100%;width:var(--on-width,50%)}.block-cursor{position:absolute;top:0;bottom:0;left:15%;width:2px;background:var(--white);box-shadow:0 0 0 1px var(--dark)}.block-axis{display:flex;justify-content:space-between;font:9px Consolas,monospace;color:var(--soft-dark);margin-top:7px}.block-facts{display:flex;justify-content:space-between;gap:10px;color:var(--soft-dark);font-size:10px;margin-top:12px}.block-facts b{font-weight:400;color:var(--block-color);margin-left:4px}.block-total{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px 22px}.block-total>span{font-size:11px;line-height:1.6;color:var(--soft-dark)}.block-total strong{font:15px Consolas,monospace;color:var(--sage)}.block-total strong:last-child{color:var(--orange)}.block-total b{font-size:29px;font-weight:400}.block-total small{font-size:11px}.block-hint{font-size:10px;line-height:1.8;color:var(--soft-dark)}.block-tabs{display:flex;gap:8px;margin-bottom:25px}.block-tabs button{flex:1;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);font-size:12px;min-height:38px}.block-tabs button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}.block-dial+.block-dial{margin-top:24px}.block-dial>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.block-dial label{font-size:13px;color:var(--accent)}.block-dial output{font:30px Consolas,monospace;color:var(--accent)}.block-dial output small{font:10px "Microsoft YaHei",sans-serif;color:var(--muted)}.block-dial p{font-size:10px;color:var(--muted)}.compare-dials[data-active=a]{--accent:#246344}.block-examples{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}.block-examples>p{font-size:11px;color:var(--muted);margin-bottom:10px}.block-examples button{width:100%;text-align:left;min-height:42px;padding:9px 11px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--ink);font-size:12px;margin-top:8px}.block-examples button span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.page:has(#block-frequency) p{text-wrap:pretty}
+@media(max-width:800px){.page:has(#block-frequency){padding-bottom:calc(255px + env(safe-area-inset-bottom))}.page:has(#block-frequency) .hero{padding-top:15px;padding-bottom:16px}.page:has(#block-frequency) h1{font-size:clamp(24px,6.8vw,29px)}.page:has(#block-frequency) .hero-note{font-size:11px;margin-top:6px}.compare-legend{margin-bottom:8px;font-size:9px;gap:10px}.block-row{padding:8px 9px;margin-bottom:8px}.block-row-head{margin-bottom:8px;font-size:10px;gap:6px}.block-select{font-size:14px}.block-select span{font-size:9px;margin-left:4px}.block-track{height:39px}.block-facts{font-size:9px;margin-top:8px;gap:5px}.block-facts b{margin-left:2px}.block-total{padding:7px 9px 15px;gap:8px}.block-total>span{font-size:9px}.block-total b{font-size:24px}.block-hint{font-size:9px}.compare-dials{position:fixed;bottom:0;left:0;width:100%;z-index:5;background:var(--white);border-top:1px solid #cbb8a5;box-shadow:0 -5px 24px #102d2b13;padding:10px max(22px,calc((100vw - 620px)/2)) calc(10px + env(safe-area-inset-bottom))}.block-tabs{margin-bottom:8px}.block-tabs button{min-height:32px;font-size:11px}.block-dial+.block-dial{margin-top:4px}.block-dial label{font-size:12px}.block-dial output{font-size:23px}.block-dial p{display:none}.block-dial input[type=range]{height:34px}.block-examples{border:0;padding:0;margin:0}.page:has(#block-frequency) .stage{padding-top:16px}.page:has(#block-frequency) .stage-head{margin-bottom:12px}}
+
+.block-row.flashing{box-shadow:0 0 0 3px #eaa67926}
+
+
+
+.route-group-experiment{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}.route:has(.route-group-experiment){row-gap:10px;padding-bottom:10px}.route-group-experiment .station{flex:initial;white-space:normal;line-height:1.6;padding:9px 12px}.route-group-experiment .station span{min-width:0}.directory .route-group-experiment{padding-top:12px;margin-top:12px}.directory .route-group-experiment .station{align-items:flex-start}.page:has(#block-frequency) h1{font-size:clamp(25px,2.6vw,36px)}
+@media(max-width:800px){.page:has(#block-frequency) h1{font-size:24px;line-height:1.4}.page:has(#block-frequency) .hero{padding-top:12px;padding-bottom:12px}.page:has(#block-frequency) .hero-note{line-height:1.6}.page:has(#block-frequency) .stage{padding-top:12px}.page:has(#block-frequency) .stage-head{margin-bottom:8px}.block-row{padding-top:5px;padding-bottom:5px}.block-row-head{margin-bottom:5px}.block-total{padding-bottom:10px}}
+
+.page:has(#block-frequency) h1{text-wrap:balance}
+
+.masthead-actions{display:flex;align-items:center;gap:20px}.guide-open{border:1px solid var(--line);background:var(--white);border-radius:20px;color:var(--ink);font-size:12px;min-height:36px;padding:8px 14px;white-space:nowrap}.guide-open::before{content:'?';display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid var(--muted);border-radius:50%;margin-right:6px;font:11px Consolas,monospace}.station:not([aria-current=step]):hover{background:#e4ebdf}.route:before{content:'点击下方标题，切换演示内容';grid-column:1/-1;font-size:10px;color:var(--muted);margin-bottom:0}.hero-note .first-step{display:inline-block;font-size:10px;line-height:1.5;color:var(--accent);font-weight:600;margin-right:6px;border-bottom:1px solid #eaa67980}.ticks{position:relative}.ticks>span:nth-child(2){visibility:hidden}.ticks::after{content:'↔ 左右拖动圆点';position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--accent);font:10px "Microsoft YaHei",sans-serif}.choice-tip{font-size:10px;color:var(--muted);line-height:1.6;margin:17px 0 6px}.stage>.choice-tip{color:var(--soft-dark);margin:0 0 6px}.choice-tip+.presets{margin-top:0}.check-tip{font-size:9px;line-height:1.6;color:var(--soft-dark);margin-top:5px}.guide-inline-hint{font-size:9px;color:var(--muted);font-weight:400;margin-left:5px}.welcome-guide{width:min(690px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);padding:32px 34px 22px;box-shadow:0 24px 90px #102d2b4d}.welcome-guide::backdrop{background:#102d2bc7}.welcome-close{position:absolute;right:17px;top:16px;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;background:var(--white);color:var(--muted);font-size:22px}.welcome-eyebrow{color:var(--muted);font-size:11px;letter-spacing:.08em;margin-right:35px}.welcome-guide h2{font-size:30px;line-height:1.35;font-weight:650;margin:12px 0 14px;letter-spacing:-.03em}.welcome-description{font-size:13px;line-height:1.9;color:var(--muted);max-width:560px;text-wrap:pretty}.welcome-description b{font-weight:500;color:var(--ink)}.welcome-lead{font-size:12px;color:var(--ink);margin-top:19px}.welcome-steps{list-style:none;padding:0;display:grid;gap:10px;margin:12px 0 16px}.welcome-steps li{display:flex;gap:15px;background:var(--white);border:1px solid var(--line);padding:13px 16px;border-radius:12px}.welcome-number{font:17px Consolas,monospace;color:var(--accent);padding-top:1px}.welcome-steps h3{font-size:14px;font-weight:600;margin-bottom:4px}.welcome-steps p{font-size:12px;line-height:1.8;color:var(--muted);text-wrap:pretty}.welcome-slider{display:flex;gap:9px;align-items:center;margin-top:10px;width:170px;color:var(--accent);font-size:12px}.welcome-slider{width:245px;max-width:100%}.welcome-slider label{font-size:10px;white-space:nowrap;color:var(--muted)}.welcome-slider input[type=range]{flex:1;min-width:0;width:130px;height:28px;--progress:50%}.welcome-slider input[type=range]::-webkit-slider-runnable-track{height:5px}.welcome-slider input[type=range]::-webkit-slider-thumb{width:20px;height:20px;border-width:3px;margin-top:-7.5px}.welcome-slider output{font:13px Consolas,monospace;min-width:24px;text-align:right}
+.welcome-scope{font-size:10px;color:var(--muted);line-height:1.7}.welcome-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:14px}.welcome-actions label{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);cursor:pointer}.welcome-actions input{width:16px;height:16px;accent-color:var(--ink);margin:0}.welcome-actions button{border:0;border-radius:9px;background:var(--ink);color:var(--white);padding:13px 20px;font-size:13px;min-height:44px}.welcome-actions button:hover{background:var(--dark)}.welcome-return{font-size:10px;line-height:1.6;color:var(--muted);margin-top:12px;text-align:center}
+@media(max-width:800px){.masthead-actions{gap:6px}.guide-open{font-size:10px;padding:7px 9px;min-height:34px}.guide-open:before{display:none}.masthead{gap:6px}.hero-note{font-size:11px;line-height:1.7}.hero-note .first-step{font-size:9px}.ticks::after{font-size:9px}.choice-tip{font-size:9px;margin-top:0}.check-tip{font-size:9px;margin-top:3px}.welcome-guide{padding:24px 20px 17px;border-radius:18px;max-height:calc(100dvh - 20px);width:calc(100% - 24px)}.welcome-guide h2{font-size:25px;margin:11px 0}.welcome-eyebrow{font-size:10px}.welcome-description{font-size:12px;line-height:1.75}.welcome-lead{margin-top:13px;font-size:11px}.welcome-steps{gap:8px;margin:10px 0 12px}.welcome-steps li{padding:10px 11px;gap:10px}.welcome-number{font-size:15px}.welcome-steps h3{font-size:13px}.welcome-steps p{font-size:12px;line-height:1.65}.welcome-slider{margin-top:8px}.welcome-scope{font-size:9px}.welcome-actions{flex-wrap:wrap;padding-top:12px;margin-top:10px}.welcome-actions label{font-size:10px}.welcome-actions button{flex:1;min-width:155px;font-size:12px;padding:11px 13px}.welcome-return{font-size:9px;margin-top:9px}.guide-inline-hint{font-size:8px;margin-left:4px}}
+
+/* V1.2: contextual practice tour; V1.1 source remains separate. */
+.tour-preview{font-size:15px;line-height:1.8;margin:12px 0 22px;color:var(--ink)}.tour-preview span{color:var(--accent);margin:0 8px}.guide-details{margin:14px 0 20px}.guide-details summary{cursor:pointer;font-size:13px;color:var(--accent);padding:10px 0}.tour-welcome-actions{justify-content:flex-end}.tour-welcome-actions #welcome-skip{background:transparent;color:var(--muted);border:1px solid var(--line)}
+#tour-layer[hidden]{display:none}#tour-layer{position:fixed;inset:0;z-index:80;pointer-events:none}#tour-spotlight{position:fixed;border:2px solid #eaa679;border-radius:12px;box-shadow:0 0 0 9999px #102d2b99;pointer-events:none}#tour-bubble{position:fixed;width:340px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:20px 22px;background:var(--paper);color:var(--ink);border:1px solid #cfdbca;border-radius:18px;box-shadow:0 12px 40px #102d2b40;pointer-events:auto;outline:none}#tour-bubble:focus-visible{outline:2px solid #eaa679;outline-offset:3px}.tour-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#tour-count{font-size:11px;color:var(--accent);letter-spacing:.04em}#tour-skip{border:0;background:transparent;color:var(--muted);padding:6px 0 6px 8px;font-size:12px;min-height:32px}#tour-title{font-size:21px;line-height:1.4;margin:0 0 9px;font-weight:650}#tour-copy{font-size:14px;line-height:1.8;color:var(--muted);margin:0}.tour-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:17px}.tour-actions button{border:0;border-radius:9px;background:var(--ink);color:var(--white);font-size:13px;padding:11px 15px;min-height:44px}#tour-play{background:#e4ebdf;color:var(--ink)}#tour-wait{font-size:11px;color:var(--accent)}#tour-directory-note{padding:12px;margin:10px 0 14px;background:#e4ebdf;color:var(--accent);font-size:13px;line-height:1.65;border-radius:9px}.tour-actions [hidden]{display:none}
+@media(max-width:800px){.tour-preview{font-size:13px}.tour-preview span{margin:0 4px}#tour-bubble{width:340px;padding:17px 18px}#tour-title{font-size:20px}.tour-welcome-actions{flex-wrap:nowrap}.tour-welcome-actions button{min-width:0}.tour-welcome-actions #welcome-skip{flex:0 0 auto}}
+@media(max-width:800px) and (max-height:650px){#tour-bubble{padding:12px 14px}#tour-title{font-size:18px;margin-bottom:6px}#tour-copy{font-size:13px;line-height:1.6}.tour-top{margin-bottom:4px}.tour-actions{margin-top:10px}}
+
+</style>
+</head>
+<body>
+<main class="page">
+ <header class="masthead"><div class="identity"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 16h4l3-9 5 19 5-21 4 11h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>超声波互动实验</div><div class="masthead-actions"><button class="guide-open" id="guide-open" type="button" aria-haspopup="dialog">操作指南</button><span class="edition">三种作用 · 四个参数</span><button class="mobile-directory" id="directory-open" type="button" aria-haspopup="dialog">01 / 07 · 目录</button></div></header>
+ <nav class="route" id="route" aria-label="八页学习目录"></nav>
+<div id="scene"></div>
+</main>
+<dialog class="directory" id="directory" aria-labelledby="directory-title"><header><h2 id="directory-title">八页学习目录</h2><button type="button" id="directory-close" aria-label="关闭目录">×</button></header><nav id="directory-routes" aria-label="全部页面"></nav><p class="directory-note">八页完整DEMO：三种作用、四个参数，以及延申实验。</p></dialog>
+<dialog class="welcome-guide" id="welcome-guide" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+ <button class="welcome-close" id="welcome-close" type="button" aria-label="关闭操作指南">×</button>
+ <p class="welcome-eyebrow">欢迎使用 · 超声波互动演示</p>
+ <h2 id="welcome-title">动手调一调，<br>看看超声波怎样变化。</h2>
+ <p class="welcome-description" id="welcome-description">这里把超声波的三种作用、四个参数和一组对比实验，做成了 <b>8 个可以操作的画面</b>。可以自己探索，也可以配合视频或讲解，向客户展示原理。</p>
+ <p class="welcome-lead">先花一点时间，在“机械作用”里试一次：</p>
+ <p class="tour-preview">拖动滑块 <span>→</span> 看图像变化 <span>→</span> 选择其他内容</p>
+ <details class="guide-details"><summary>查看操作说明</summary> <p class="welcome-lead">不用先记住所有术语，从这三步开始：</p>
+ <ol class="welcome-steps">
+  <li><span class="welcome-number">01</span><div><h3>点目录，选内容</h3><p>电脑点上方菜单；手机点右上角“目录”。第一次可以从“机械作用”开始。</p></div></li>
+  <li><span class="welcome-number">02</span><div><h3>拖圆点，改参数</h3><p>按住滑块的圆点，向左或向右拖动，再看图像如何变化。手机滑块在底部。</p><div class="welcome-slider"><label for="guide-practice">试拖一下</label><input id="guide-practice" type="range" min="0" max="100" step="1" value="50" aria-label="练习左右拖动滑块"><output id="guide-practice-value" for="guide-practice">50</output></div></div></li>
+  <li><span class="welcome-number">03</span><div><h3>点按钮，做对比</h3><p>点选按钮切换示例或观察方式；勾选小方框显示或隐藏图层。想仔细看，可以点“暂停”。</p></div></li>
+ </ol>
+</details>
+ <p class="welcome-scope">图像用于说明原理，演示数值不是实际设备操作建议。</p>
+ <div class="welcome-actions tour-welcome-actions"><button type="button" id="welcome-skip">直接探索</button><button type="button" id="welcome-start" autofocus>跟着操作一次 →</button></div>
+ <p class="welcome-return">每次打开或刷新都会显示介绍。页面内切换内容不重复弹出；“操作指南”可随时重开。</p>
+</dialog>
+<span class="sr-only" id="guide-drag-instructions">按住滑块圆点左右拖动；也可以聚焦后按左右方向键调节。</span>
+
+<div id="tour-layer" hidden>
+ <div id="tour-spotlight" aria-hidden="true"></div>
+ <section id="tour-bubble" role="region" aria-labelledby="tour-title" tabindex="-1">
+  <div class="tour-top"><span id="tour-count">操作引导 · 01 / 03</span><button type="button" id="tour-skip">跳过引导</button></div>
+  <h2 id="tour-title"></h2><p id="tour-copy"></p>
+  <div class="tour-actions"><button type="button" id="tour-play" hidden>播放观察</button><button type="button" id="tour-next" hidden>看到了，下一步 →</button><span id="tour-wait">等你动手试一试</span></div>
+ </section>
+</div>
+
+<noscript><p style="padding:24px">请启用 JavaScript 以使用滑块和动画。核心观察：声波传播时，质点围绕平衡位置往复振动。</p></noscript>
+<template id="template-mechanical">
+ <section class="hero"><div><p class="eyebrow">01 / 08 &nbsp; · &nbsp; 机械作用</p><h1>声波向前，质点怎么动？</h1></div><p class="hero-note">先从往复振动看起。<br>拖动滑块，观察橙色质点的运动范围。</p></section>
+ <div class="experiment" id="experiment">
+  <section class="stage" aria-labelledby="stage-title">
+   <div class="stage-head"><h2 id="stage-title">组织中的纵向振动</h2><span class="live" id="live"><i></i><span id="live-label">慢速演示</span></span></div>
+   <div class="field"><div class="field-top"><span>调节幅度，看橙色质点</span><span class="direction">声波传播 →</span></div><canvas id="medium" role="img" aria-label="纵波示意：疏密变化向右传播，橙色质点在平衡位置附近左右往复。"></canvas><div class="legend"><span><i class="dot orange"></i>被追踪质点</span><span><i class="dot"></i>其他质点</span><span><i class="mark"></i>平衡位置</span><span id="mechanical-wave-legend"><i class="mechanical-wave-mark"></i>声压波形</span></div><p class="mechanical-wave-note" id="mechanical-wave-note">曲线上下表示声压起伏；质点仍沿左右方向运动。</p></div>
+   <div class="tracking"><div><h3>盯住这一个质点</h3><p>同一质点 · 位移放大显示<br>虚线是它原来的位置</p></div><canvas id="tracker" role="img" aria-label="橙色质点运动细节：围绕中央虚线左右运动，不随波向前迁移。"></canvas></div>
+   <div class="stage-footer"><div class="mechanical-switches"><label class="switch"><input id="origins" type="checkbox">平衡位置</label><label class="switch"><input id="mechanical-wave" type="checkbox" checked>声压波形</label></div><button type="button" id="play" class="play" aria-label="暂停动画">Ⅱ 暂停</button></div>
+  </section>
+  <aside class="control" aria-label="振动调节">
+   <div class="dial"><div class="control-top"><label for="amplitude">调节 · 振动幅度</label><small>对应橙色质点</small></div><div class="value"><output id="amplitude-value" for="amplitude">55</output><span>/ 100</span></div><p class="scale-help" id="scale-help">相对示意刻度，不是设备参数</p><div class="range-wrap"><input id="amplitude" type="range" min="0" max="100" step="1" value="55" aria-describedby="scale-help" aria-valuetext="55，相对振动幅度"><div class="ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div></div>
+   <div class="presets" aria-label="幅度快捷对比"><button type="button" data-value="20" aria-pressed="false">小幅</button><button type="button" data-value="55" aria-pressed="true">中幅</button><button type="button" data-value="90" aria-pressed="false">大幅</button></div>
+   <div class="guide"><h3>试着这样观察</h3><p>先看<b>橙色质点</b>，它有没有一直向右走？</p><p>再看整体，<b>疏密变化</b>沿哪个方向传播？</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+  </aside>
+ </div>
+ <section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">向前的是波，质点在原位附近往复。</h2><p id="insight-description">橙色质点围绕虚线左右移动；相邻质点依次振动，让压缩与稀疏的变化向右传播。</p></div></section>
+ <section class="next" aria-label="下一站预告"><div><p>接下来，把目光移到液体里的微小气泡。</p><strong>02 空化作用</strong><p>声波经过时，气泡又会发生什么？</p></div><a class="next-link" href="#cavitation">下一站 · 空化作用 →</a></section>
+ <footer class="footer"><p>运动已放慢、位移已放大。声压曲线为叠加示意，不是质点的上下运动轨迹。这里用简化纵波演示机械作用中的往复振动；质点表示介质微元，不对应实际细胞大小。刻度不代表实际剂量或组织形变。</p><details><summary>示意范围与依据</summary><p>模型固定波长和传播节奏，只改变位移振幅。声压曲线与组织压缩同相，波峰对应压缩，波谷对应稀疏；声压曲线与位移曲线并非同一条曲线。机械作用还包含其他机制，本页不模拟声流、辐射力或疗效。参考：<a href="https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves" target="_blank" rel="noopener noreferrer">OpenStax · Sound Waves</a>；<a href="https://www.acs.psu.edu/drussell/Demos/phase-p-u-sine/phase-p-u-sine.html" target="_blank" rel="noopener noreferrer">Penn State · 声压与质点运动的相位</a>。</p></details></footer>
+
+</template>
+<template id="template-cavitation">
+<section class="hero"><div><p class="eyebrow">02 / 08 &nbsp; · &nbsp; 空化作用</p><h1>声波经过，气泡会怎样？</h1></div><p class="hero-note">从质点的往复，走近液体中的微小气泡。<br>先看反复胀缩，再慢看一次塌陷。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">液体里的微小气泡</h2><span class="live" id="live"><i></i><span id="live-label">慢速演示</span></span></div>
+  <div class="mode-picker" role="group" aria-label="观察两种气泡行为"><button type="button" data-mode="stable" aria-pressed="true">反复胀缩 <small>稳定空化</small></button><button type="button" data-mode="collapse" aria-pressed="false">骤然塌陷 <small>惯性空化</small></button></div>
+  <div class="field"><div class="field-top"><span id="bubble-hint">调节起伏，看气泡边缘</span><span class="direction" id="bubble-condition">已有微气泡 · 放大示意</span></div><canvas id="bubble" role="img" aria-label="液体中一个放大的气泡，随声压起伏反复膨胀、收缩。"></canvas><div class="legend"><span><i class="dot orange"></i>气泡边缘</span><span><i class="mark"></i>初始大小</span><span id="behavior-caption">周期性胀缩</span></div></div>
+  <div class="tracking bubble-tracking"><div><h3 id="detail-title">气泡大小，来回变化</h3><p id="detail-copy">曲线与上方气泡同步<br>虚线代表初始大小</p></div><canvas id="bubble-trace" role="img" aria-label="一个周期内气泡大小的变化，亮点表示当前时刻。"></canvas></div>
+  <div class="stage-footer"><label class="switch"><input id="bubble-reference" type="checkbox" checked>对照初始大小</label><button type="button" id="play" class="play">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control" aria-label="空化观察调节">
+  <div class="dial"><div class="control-top"><label for="bubble-control" id="control-label">调节 · 声压起伏</label><small id="control-hint">观察气泡胀缩</small></div><div class="value"><output id="bubble-value" for="bubble-control">55</output><span id="value-unit">/ 100</span></div><p class="scale-help" id="scale-help">相对示意刻度，不是空化阈值</p><div class="range-wrap"><input id="bubble-control" type="range" min="0" max="100" step="1" value="55" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span id="tick-start">0</span><span id="tick-middle">50</span><span id="tick-end">100</span></div></div></div>
+  <div class="presets" id="bubble-presets" aria-label="声压起伏快捷值"><button type="button" data-drive="20" aria-pressed="false">小起伏</button><button type="button" data-drive="55" aria-pressed="true">中起伏</button><button type="button" data-drive="90" aria-pressed="false">大起伏</button></div>
+  <p class="mode-note" id="mode-note">存在适当的气泡，是观察这一过程的前提。</p>
+  <div class="guide"><h3 id="guide-title">试着这样观察</h3><p id="guide-one">看<b>橙色边缘</b>：气泡在变大，还是变小？</p><p id="guide-two">再选“骤然塌陷”，观察<b>另一种行为</b>。</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">气泡反复变大、变小。</h2><p id="insight-description">在适当条件下，气泡可以保持反复振荡。这里把这种周期性胀缩单独放大观察。</p></div></section>
+<section class="next" aria-label="前后站点"><div><a class="back-link" href="#mechanical">← 01 机械作用</a><p>看过运动，再看看被组织吸收的声能。</p><strong>03 温热作用</strong><p>能量留下来，温度会怎样变化？</p></div><a class="next-link" href="#thermal">下一站 · 温热作用 →</a></section>
+<footer class="footer"><p>本页为有适当气泡条件下的两种行为示意。气泡与时间均经放大；是否发生空化还取决于声场、气泡及介质条件。空化属于机械效应，这里独立成站讲解。</p><details><summary>示意范围与依据</summary><p>反复胀缩采用简化动画，并非定量气泡动力学计算；塌陷展示一次预设过程，进度不是声压值。滑块不对应设备剂量或真实阈值。参考：<a href="https://www.aium.org/resources/official-statements/view/statement-on-biological-effects-of-therapeutic-ultrasound" target="_blank" rel="noopener noreferrer">AIUM · 治疗超声生物效应声明</a>。</p></details></footer>
+
+</template>
+<template id="template-thermal">
+<section class="hero"><div><p class="eyebrow">03 / 08 &nbsp; · &nbsp; 温热作用</p><h1>声能留下来，温度怎么变？</h1></div><p class="hero-note">组织吸收部分声能，转化为热。<br>调节输入，再停下来看看散热。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">从吸收声能，到温度变化</h2><span class="live" id="live"><i></i><span id="live-label">连续观察</span></span></div>
+  <div class="field"><div class="field-top"><span id="thermal-hint">声能输入 → 吸收产热</span><span class="direction">颜色表示相对变化</span></div><canvas id="thermal" role="img" aria-label="组织吸收声能的简化示意，暖色随相对温升逐渐加深；血流和热传导带走热量。"></canvas><div class="thermal-legend"><span>初始状态</span><span class="heat-key" aria-hidden="true"></span><span>温升更明显</span></div></div>
+  <div class="tracking thermal-tracking"><div><h3 id="thermal-trend">从初始状态开始</h3><p>相对温升 · 连续记录<br>观察当前输入与散热</p><span class="sr-only" id="heat-meter" role="meter" aria-label="相对温升示意" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="相对温升示意，非摄氏温度">0</span></div><canvas id="heat-trace" role="img" aria-label="相对温升随演示时间变化的曲线，记录升温与降温，不代表实际温度或时长。"></canvas></div>
+  <div class="stage-footer"><button id="source-toggle" class="source-toggle" type="button" aria-pressed="true">■ 停止声能输入</button><button id="play" class="play" type="button">Ⅱ 暂停演示</button></div>
+ </section>
+ <aside class="control" aria-label="温热观察调节">
+  <div class="dial"><div class="control-top"><label for="heat-input">调节 · 声能输入</label><small id="heat-control-hint">保持其他条件不变</small></div><div class="value"><output id="heat-input-value" for="heat-input">60</output><span>/ 100</span></div><p class="scale-help" id="scale-help">相对演示刻度，不是设备功率</p><div class="range-wrap"><input id="heat-input" type="range" min="0" max="100" step="1" value="60" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div></div>
+  <div class="presets" aria-label="声能输入快捷值"><button type="button" data-heat="25" aria-pressed="false">较少</button><button type="button" data-heat="60" aria-pressed="true">中等</button><button type="button" data-heat="90" aria-pressed="false">较多</button></div>
+  <div class="cooling-control"><h3>改变散热条件</h3><div class="cooling-picker" role="group" aria-label="散热条件"><button type="button" data-cooling="slow" aria-pressed="true">散热较慢</button><button type="button" data-cooling="fast" aria-pressed="false">散热较快</button></div><p>输入相同时，散热也会影响温升。</p></div>
+  <div class="guide"><h3>试着这样观察</h3><p>暖色逐渐加深后，点击<b>停止声能输入</b>。</p><p>再看曲线：温升会<b>立刻消失</b>，还是慢慢回落？</p></div><div class="reset"><button id="reset" type="button">↺ 从初始状态重看</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">一边吸收产热，一边散去热量。</h2><p id="insight-description">温升取决于热量的积累。保持输入观察一会儿，再停止输入，看看颜色与曲线怎样变化。</p></div></section>
+<section class="next" aria-label="前后站点"><div><a class="back-link" href="#cavitation">← 02 空化作用</a><p>三种作用看过了，接下来拆开四个参数。</p><strong>04 频率</strong><p>每秒振动多少次，会改变什么？</p></div><a class="next-link" href="#frequency">下一站 · 频率 →</a></section>
+<footer class="footer"><p>这是固定吸收条件下的定性示意。颜色、曲线和演示时间不对应实际温度、深度或治疗时长；实际温升还受组织、声场、血流和热传导等条件影响。</p><details><summary>示意范围与依据</summary><p>模型只演示“吸收产热与散热共同影响温升”。停止输入后仍继续散热；暂停则冻结时间。散热快慢综合表示热传导及灌注等作用，不是血流的定量计算。参考：<a href="https://www.aium.org/resources/official-statements/view/statement-on-biological-effects-of-therapeutic-ultrasound" target="_blank" rel="noopener noreferrer">AIUM · 治疗超声生物效应声明</a>。</p></details></footer>
+
+</template>
+<template id="template-frequency">
+<section class="hero"><div><p class="eyebrow">04 / 08 &nbsp; · &nbsp; 频率</p><h1>频率更高，哪里变了？</h1></div><p class="hero-note">先数同一时间内的振动次数，<br>再进入组织，看保留下来的波形。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">同一介质，两组频率</h2><span class="live" id="live"><i></i><span id="live-label">同倍率慢放</span></span></div>
+  <div class="mode-picker" role="group" aria-label="观察角度"><button type="button" data-frequency-mode="time" aria-pressed="false">先看次数 <small>同长时间窗</small></button><button type="button" data-frequency-mode="tissue" aria-pressed="true">进入组织 <small>波形叠加</small></button></div>
+  <div class="frequency-row"><div class="frequency-row-head"><span><i class="dot"></i> 参考组 · 固定</span><strong>1.0 <small>MHz</small></strong></div><canvas id="frequency-reference" role="img" aria-label="参考组固定1 MHz，组织内叠加声压波形。"></canvas></div>
+  <div class="field frequency-field"><div class="frequency-row-head"><span><i class="dot orange"></i> 调节组 · 拖动看这里</span><strong><span id="frequency-row-value">3.0</span> <small>MHz</small></strong></div><canvas id="frequency-variable" role="img" aria-label="可调频率组的组织振动和声压波形。"></canvas></div>
+  <p class="frequency-caption" id="frequency-caption">曲线表示声压，质点左右往复；两组波向右传播的速度相同。</p>
+  <div class="stage-footer"><label class="switch"><input id="frequency-attenuation" type="checkbox">查看衰减趋势</label><button id="play" class="play" type="button">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control" aria-label="频率调节">
+  <div class="dial"><div class="control-top"><label for="frequency-input">调节组 · 频率</label><small>上方参考组固定 1 MHz</small></div><div class="value"><output id="frequency-value" for="frequency-input">3.0</output><span>MHz</span></div><p class="scale-help" id="scale-help">1 MHz = 每秒 100 万次振动</p><div class="range-wrap"><input id="frequency-input" type="range" min="1" max="3" step="0.1" value="3" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span>1 MHz</span><span>2 MHz</span><span>3 MHz</span></div></div></div>
+  <div class="presets" aria-label="频率快捷对比"><button type="button" data-frequency="1" aria-pressed="false">1 MHz</button><button type="button" data-frequency="2" aria-pressed="false">2 MHz</button><button type="button" data-frequency="3" aria-pressed="true">3 MHz</button></div>
+  <div class="frequency-metrics"><div><span>相同时间内 · 次数比</span><strong id="frequency-ratio">3.0×</strong></div><div><span>相同声速下 · 波长比</span><strong id="wavelength-ratio">0.33×</strong></div></div>
+  <div class="guide"><h3>试着这样观察</h3><p>拖动下方频率，先看<b>波峰间距</b>。</p><p>再盯住一个质点，区分<b>振动快慢</b>和波的传播。</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">频率更高，波峰更密；传播速度保持相同。</h2><p id="insight-description">同一介质、相同声速下，频率越高，波长越短。曲线的上下起伏表示声压变化，组织质点仍沿水平方向往复。</p></div></section>
+<section class="next" aria-label="前后站点"><div><a class="back-link" href="#thermal">← 03 温热作用</a><p>频率描述振动快慢，接下来比较强弱。</p><strong>05 强度</strong><p>同一频率下，强度变化会怎样影响波形？</p></div><a class="next-link" href="#intensity">下一站 · 强度 →</a></section>
+<footer class="footer"><p>两组采用相同介质、相同声速与相同入口声压幅度，运动以同一倍率放慢。组织与位移为示意；频率标签不构成设备设置建议，衰减图不对应实际深度。</p><details><summary>示意范围与依据</summary><p>相同声速下，波长与频率成反比；时间图显示同长的2微秒窗口。组织图保留声压波形，横轴改为位置，未设实际距离刻度。衰减开关只加入高频通常衰减更快的定性包络，不模拟具体组织。参考：<a href="https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound" target="_blank" rel="noopener noreferrer">OpenStax · 声速与波长</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/1202571/" target="_blank" rel="noopener noreferrer">超声频率与衰减</a>、<a href="https://www.acs.psu.edu/drussell/Demos/phase-p-u-sine/phase-p-u-sine.html" target="_blank" rel="noopener noreferrer">Penn State · 声压与质点运动</a>。</p></details></footer>
+
+</template>
+<template id="template-intensity">
+<section class="hero"><div><p class="eyebrow">05 / 08 &nbsp; · &nbsp; 强度</p><h1>强度变了，声波哪里不同？</h1></div><p class="hero-note">频率保持相同，比较振幅大小。<br>拖动下方强度，上方参考组保持不变。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">同一组织 · 相同频率</h2><span class="live" id="motion-status"><i></i><span>慢速示意 · 播放中</span></span></div>
+  <div class="intensity-row"><div class="intensity-row-head"><span><i class="dot"></i> 参考组 · 固定</span><strong>09 <small>/ 100</small></strong></div><canvas id="reference" role="img" aria-label="参考组：相对强度9，较小的声压波形与组织质点往复运动。"></canvas></div>
+  <div class="field intensity-field"><div class="intensity-row-head"><span><i class="dot orange"></i> 调节组 · 拖动看这里</span><strong id="row-value">64 / 100</strong></div><canvas id="variable" role="img" aria-label="调节组：相对强度64。"></canvas></div>
+  <p class="intensity-caption">填色帮助看清幅度；曲线表示声压，质点沿水平方向往复运动。</p>
+  <div class="stage-footer"><div class="intensity-switches"><label class="switch"><input type="checkbox" id="fill" checked>波形填色</label><label class="switch"><input type="checkbox" id="track">标记质点</label></div><button id="play" class="play" type="button">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control" aria-label="强度调节">
+  <div class="dial"><div class="control-top"><label for="intensity">调节组 · 相对强度</label><small>对应橙色波形</small></div><div class="value"><output id="intensity-value" for="intensity">64</output><span>/ 100</span></div><p class="scale-help" id="scale-help">相对演示刻度，无实际剂量单位</p><div class="range-wrap"><input id="intensity" type="range" min="0" max="100" step="1" value="64" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div></div>
+  <div class="presets" aria-label="强度快捷对比"><button type="button" data-value="9" aria-pressed="false">与参考相同</button><button type="button" data-value="36" aria-pressed="false">中等</button><button type="button" data-value="81" aria-pressed="false">较高</button></div>
+  <div class="intensity-metrics"><div><span>强度 / 参考组</span><strong id="intensity-ratio">7.11×</strong></div><div><span>声压幅度 / 参考组</span><strong id="amplitude-ratio">2.67×</strong></div></div>
+  <div class="guide"><h3>试着这样观察</h3><p>选“与参考相同”，先对齐<b>两组波形高度</b>。</p><p>再加大强度：<b>幅度变大</b>，波峰间距会不会变？</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">幅度变大，波峰间距不变。</h2><p id="insight-description">调节组的波形更高、质点往复幅度更大；两组的波峰间距和运动节奏保持一致。</p></div></section>
+<section class="next" aria-label="前后站点"><div><a class="back-link" href="#frequency">← 04 频率</a><p>看过强弱，再看看声音何时开、何时停。</p><strong>06 占空比</strong><p>同一段时间里，真正发声的时间占多少？</p></div><a class="next-link" href="#duty">下一站 · 占空比 →</a></section>
+<footer class="footer"><p>运动已放慢、位移已放大。填色辅助识别波形幅度，不代表能量面积或实际组织形变。数值为相对强度，不对应设备剂量。</p><details><summary>理解这组对比</summary><p>固定介质、相同频率的线性声波中，声压幅度与强度的平方根成正比。两组在相同位置比较，采用相同简化衰减；这里只改变强度，不改变频率或传播速度。<a href="https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity" target="_blank" rel="noopener noreferrer">依据：OpenStax · Sound Intensity</a>。</p></details></footer>
+
+</template>
+<template id="template-duty">
+<section class="hero"><div><p class="eyebrow">06 / 08 &nbsp; · &nbsp; 占空比</p><h1>一轮里面，有多久在发声？</h1></div><p class="hero-note">声波频率、发声时的强度不变。<br>只改变每轮里发声时间的比例。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">连续发声 · 间歇发声</h2><span class="live" id="motion-status"><i></i><span>慢速示意</span></span></div>
+  <div class="duty-row"><div class="duty-row-head"><span><i class="dot"></i> 参考组 · 连续</span><strong>100<small>%</small></strong></div><div class="duty-cycle reference-cycle" aria-label="参考组：同一时间窗内持续发声"><div class="duty-on"></div><i class="duty-cursor"></i></div><div class="duty-cycle-note"><span>发声 100% · 无间歇</span><span>同长时间窗</span></div><canvas id="duty-reference" role="img" aria-label="连续发声的参考组，声波持续向右传播。"></canvas></div>
+  <div class="field duty-field"><div class="duty-row-head"><span><i class="dot orange"></i> 调节组 · 拖动看这里</span><strong><span id="duty-row-value">50</span><small>%</small></strong></div><div class="duty-cycle variable-cycle" aria-label="调节组：发声50%，间歇50%"><div class="duty-on" id="duty-on"></div><i class="duty-cursor"></i></div><div class="duty-cycle-note"><span id="duty-cycle-label">发声 50% · 间歇 50%</span><span>完整一轮 →</span></div><canvas id="duty-variable" role="img" aria-label="调节组：一轮中发声一半时间，声波分段向右传播。"></canvas></div>
+  <p class="duty-caption">上方色条看发声时间；下方看声波在组织中传播。声源停下，已发出的声波仍会继续前进。</p>
+  <div class="stage-footer"><label class="switch"><input type="checkbox" id="duty-wave" checked>叠加声压波形</label><button id="play" class="play" type="button">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control" aria-label="占空比调节">
+  <div class="dial"><div class="control-top"><label for="duty-input">调节组 · 占空比</label><small>每一轮，发声多久</small></div><div class="value"><output id="duty-value" for="duty-input">50</output><span>%</span></div><p class="scale-help" id="scale-help">发声时间 ÷ 完整一轮的时间</p><div class="range-wrap"><input id="duty-input" type="range" min="0" max="100" step="5" value="50" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div></div>
+  <div class="presets" aria-label="占空比快捷对比"><button type="button" data-duty="20" aria-pressed="false">20% · 较短</button><button type="button" data-duty="50" aria-pressed="true">50% · 一半</button><button type="button" data-duty="100" aria-pressed="false">100% · 连续</button></div>
+  <div class="duty-energy"><div><span>平均声能输入 / 连续组</span><strong id="duty-energy-value">50%</strong></div><div class="duty-energy-track" aria-hidden="true"><i id="duty-energy-fill"></i></div><p>发声时强度相同，比较时长相同。</p></div>
+  <div class="guide"><h3>试着这样观察</h3><p>从 50% 调到 20%，看<b>发声段缩短、间歇拉长</b>。</p><p>再调到 100%，间歇消失。<b>波形的高度与间距</b>有没有改变？</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">发声一半，间歇一半。</h2><p id="insight-description">发声段变短，不代表这段声波变弱。发声时的波形高度与波峰间距保持不变。</p></div></section>
+<section class="next" aria-label="前后站点"><div><a class="back-link" href="#intensity">← 05 强度</a><p>知道了每轮发多久，再看看每秒重复几轮。</p><strong>07 脉冲频率</strong><p>发声时间比例相同，重复节奏还能怎样改变？</p></div><a class="next-link" href="#pulse">下一站 · 脉冲频率 →</a></section>
+<footer class="footer"><p>开停节奏与声波振动均已放慢，内部波形作简化示意。调节后按新比例重看一轮，不模拟设备切换过程。平均声能输入不直接代表温升或作用效果。</p><details><summary>理解这组对比</summary><p>占空比是每轮发声时间所占的比例。这里固定重复节奏、声波频率与发声期间的平均强度，采用理想开关包络；同长整周期内的平均输入按占空比计算。组织中的声波带传播延迟，波形上下起伏表示声压，质点沿水平方向运动。低占空比不等于完全不产热。定义参考：<a href="https://www.fda.gov/media/71100/download" target="_blank" rel="noopener noreferrer">FDA · duty factor</a>。</p></details></footer>
+
+</template>
+<template id="template-pulse">
+<section class="hero"><div><p class="eyebrow">07 / 08 &nbsp; · &nbsp; 脉冲频率</p><h1>同样发声一半，节奏能多快？</h1></div><p class="hero-note">占空比固定 50%，发声时一样强。<br>只调节一秒内重复发声多少次。</p></section>
+<div class="experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">同为 50% 占空比</h2><span class="live" id="motion-status"><i></i><span>慢速示意</span></span></div>
+  <div class="pulse-row"><div class="pulse-row-head"><span><i class="dot"></i> 参考组 · 固定</span><strong>10<small>次/秒</small></strong></div><div class="pulse-window" id="pulse-reference-window" role="img" aria-label="参考组：100毫秒内发声1次，持续50毫秒"><div class="pulse-segments"><span></span></div><i class="pulse-cursor"></i></div><div class="pulse-window-note"><span>1 次 · 每次 50 ms</span><span>0—100 ms →</span></div><canvas id="pulse-reference" role="img" aria-label="参考组：脉冲频率10赫兹，占空比50%，声波分段向右传播。"></canvas></div>
+  <div class="field pulse-field"><div class="pulse-row-head"><span><i class="dot orange"></i> 调节组 · 拖动看这里</span><strong><span id="pulse-row-value">30</span><small>次/秒</small></strong></div><div class="pulse-window" id="pulse-variable-window" role="img" aria-label="调节组：100毫秒内发声3次，每次约16.7毫秒"><div class="pulse-segments" id="pulse-segments"><span></span><span></span><span></span></div><i class="pulse-cursor"></i></div><div class="pulse-window-note"><span id="pulse-window-label">3 次 · 每次 ≈16.7 ms</span><span>0—100 ms →</span></div><canvas id="pulse-variable" role="img" aria-label="调节组：脉冲频率30赫兹，占空比50%，声波以更短的段落重复传播。"></canvas></div>
+  <p class="pulse-caption">同长时间里，发声段更多、每段更短；段内的波形间距不变。ms 是毫秒，100 ms = 0.1 秒。</p>
+  <div class="stage-footer"><label class="switch"><input type="checkbox" id="pulse-wave" checked>叠加声压波形</label><button id="play" class="play" type="button">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control" aria-label="脉冲频率调节">
+  <div class="dial"><div class="control-top"><label for="pulse-input">调节组 · 脉冲频率</label><small>整段声波，重复几次</small></div><div class="value"><output id="pulse-value" for="pulse-input">30</output><span>次/秒 · Hz</span></div><p class="scale-help" id="scale-help">演示用重复频率，非设备推荐设置</p><div class="range-wrap"><input id="pulse-input" type="range" min="10" max="50" step="10" value="30" aria-describedby="scale-help"><div class="ticks" aria-hidden="true"><span>10</span><span>30</span><span>50</span></div></div></div>
+  <div class="presets" aria-label="重复节奏快捷对比"><button type="button" data-pulse="10" aria-pressed="false">与参考相同</button><button type="button" data-pulse="30" aria-pressed="true">3 倍节奏</button><button type="button" data-pulse="50" aria-pressed="false">5 倍节奏</button></div>
+  <div class="pulse-metrics"><div><span>调节组 · 每次发声</span><strong id="pulse-duration">≈16.7<small> ms</small></strong></div><div><span>两组 · 100 ms 内累计发声</span><strong>50<small> ms</small></strong></div><p>占空比都是 50%，平均声能输入相同。</p></div>
+  <div class="guide"><h3>试着这样观察</h3><p>增加重复次数：<b>每段声波变短</b>，段与段也更靠近。</p><p>细看段内的波形：<b>声波自身的振动频率</b>并没有跟着变快。</p></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">次数更多，每次更短；总发声时间相同。</h2><p id="insight-description">脉冲频率决定整段声波重复得多快；声波频率决定一段里面振动得多快。这一站只改变前者。</p></div></section>
+<section class="next" aria-label="回顾站点"><div><a class="back-link" href="#duty">← 06 占空比</a><p>三种作用、四个参数之后，再把两种参数放在一起比较。</p><strong>08 延申实验</strong><p>用方块分别调节占空比和脉冲频率，看看次数与时长如何变化。</p></div><a class="next-link" href="#compare">下一页 · 延申实验 →</a></section>
+<footer class="footer"><p>重复节奏慢放 40 倍，段内声波振动另作压缩示意，不按实际振动次数绘制。调节后按新设置重看；数值仅用于解释关系，不对应设备用法。</p><details><summary>两个频率怎么区分</summary><p>声波频率描述一段声波内部的振动次数；脉冲频率描述整段声波每秒重复多少次。本页固定占空比50%、发声期间平均强度及总比较时长，每次发声时间 = 0.5 ÷ 脉冲频率，平均声能输入不随重复次数改变。若固定每次发声时间，结论就不同；本页不推断温升或作用效果。定义依据：<a href="https://www.fda.gov/media/71100/download" target="_blank" rel="noopener noreferrer">FDA · duty factor</a>。</p></details></footer>
+
+</template>
+<template id="template-compare">
+<section class="hero"><div><p class="eyebrow">08 / 08 &nbsp; · &nbsp; 参数对比</p><h1>延申实验：占空比与脉冲频率的对比</h1></div><p class="hero-note">实心块是发声，空白是间歇。<br>两组发声时一样强，比较同一段时间。</p></section>
+<div class="experiment compare-experiment" id="experiment">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">同长时间 · 两组对比</h2><span class="live" id="motion-status"><i></i><span>慢速示意</span></span></div>
+  <div class="compare-legend"><span><i></i> 发声</span><span><i></i> 间歇</span><span>横轴：时间 →</span></div>
+  <div class="block-row" id="block-row-a"><div class="block-row-head"><button type="button" class="block-select" data-group="a" aria-pressed="false">A 组 <span>点击调节</span></button><span id="block-label-a">10 次/秒 · 50%</span></div><div class="block-track" id="block-track-a" role="img" aria-label="A组时间图"><div class="block-segments" id="block-segments-a"></div><i class="block-cursor" aria-hidden="true"></i></div><div class="block-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 ms</span></div><div class="block-facts"><span>每次发声 <b id="block-on-a">50 ms</b></span><span>每次间歇 <b id="block-off-a">50 ms</b></span></div></div>
+  <div class="block-row selected" id="block-row-b"><div class="block-row-head"><button type="button" class="block-select" data-group="b" aria-pressed="true">B 组 <span>正在调节</span></button><span id="block-label-b">30 次/秒 · 50%</span></div><div class="block-track" id="block-track-b" role="img" aria-label="B组时间图"><div class="block-segments" id="block-segments-b"></div><i class="block-cursor" aria-hidden="true"></i></div><div class="block-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 ms</span></div><div class="block-facts"><span>每次发声 <b id="block-on-b">≈16.7 ms</b></span><span>每次间歇 <b id="block-off-b">≈16.7 ms</b></span></div></div>
+  <div class="block-total"><span>这 100 ms 内<br>累计发声</span><strong>A <b id="block-total-a">50</b><small> ms</small></strong><strong>B <b id="block-total-b">50</b><small> ms</small></strong></div>
+  <div class="stage-footer"><span class="block-hint">方块高度固定，只看宽度、间隔和数量。</span><button id="play" class="play" type="button">Ⅱ 暂停</button></div>
+ </section>
+ <aside class="control compare-control" aria-label="两组参数调节">
+  <div class="compare-dials"><div class="block-tabs" role="group" aria-label="选择调节组"><button type="button" data-group="a" aria-pressed="false">调节 A 组</button><button type="button" data-group="b" aria-pressed="true">调节 B 组</button></div>
+   <div class="block-dial"><div><label for="block-frequency">脉冲频率</label><output id="block-frequency-value" for="block-frequency">30 <small>次/秒</small></output></div><input id="block-frequency" type="range" min="10" max="50" step="10" value="30" aria-describedby="block-frequency-help"><p id="block-frequency-help">重复次数 · 10—50 次/秒</p></div>
+   <div class="block-dial"><div><label for="block-duty">占空比</label><output id="block-duty-value" for="block-duty">50 <small>%</small></output></div><input id="block-duty" type="range" min="0" max="100" step="5" value="50" aria-describedby="block-duty-help"><p id="block-duty-help">每轮发声的时间比例 · 0—100%</p></div>
+  </div>
+  <div class="block-examples"><p>一键对比</p><button type="button" data-example="rhythm">同占空比，比较节奏 <span>10 与 30 次/秒</span></button><button type="button" data-example="duty">同节奏，比较占空比 <span>20% 与 60%</span></button><button type="button" id="block-match">让 B 组与 A 组相同</button></div><div class="reset"><button id="reset" type="button">↺ 恢复默认</button></div>
+ </aside>
+</div>
+<section class="insight" aria-labelledby="insight-title"><span class="insight-label">观察变化</span><div aria-live="polite" aria-atomic="true"><h2 id="insight-title">次数不同，发声总时间相同。</h2><p id="insight-description">相同占空比下，重复越密，每次发声越短。两组累计发声时间相同，平均声能输入也相同。</p></div></section>
+<section class="next" aria-label="返回原理页"><div><a class="back-link" href="#pulse">← 07 脉冲频率</a><p>把两只旋钮分开看，再一起调。</p><strong>回到组织里，看看声波怎么走</strong></div><a class="next-link" href="#duty">回看 06 · 占空比 →</a></section>
+<footer class="footer"><p>每行展示100毫秒，游标慢放40倍。方块表示发声时段，不表示单个声波振动；声波内部频率与发声期间强度固定。数值用于解释关系，不是设备推荐设置。</p><details><summary>方块与数值怎么对应</summary><p>每轮时间 = 1 ÷ 脉冲频率；每次发声时间 = 每轮时间 × 占空比。同一比较时长内，累计发声时间只由占空比决定。本页采用理想开关，发声期间平均强度相同；平均输入关系不直接对应温升或疗效。0%表示没有发声，100%表示连续发声，这两种状态没有实际开停，重复频率仅作为预设保留。定义参考：<a href="https://www.fda.gov/media/71100/download" target="_blank" rel="noopener noreferrer">FDA · duty factor</a>。</p></details></footer>
+
+</template>
+<script>
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),TAU=Math.PI*2,reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const stations=[{id:'mechanical',name:'机械作用',status:'ready'},{id:'cavitation',name:'空化作用',status:'ready'},{id:'thermal',name:'温热作用',status:'ready'},{id:'frequency',name:'频率',status:'ready'},{id:'intensity',name:'强度',status:'ready'},{id:'duty',name:'占空比',status:'ready'},{id:'pulse',name:'脉冲频率',status:'ready'},{id:'compare',name:'延申实验：占空比与脉冲频率的对比',status:'ready'}];
+let current=null,cleanup=()=>{};
+function makeNavigation(target){target.replaceChildren();for(const [label,entries] of [['三种作用',stations.slice(0,3)],['四个参数',stations.slice(3,7)],['',stations.slice(7)]]){const group=document.createElement('div');group.className='route-group';const heading=document.createElement('p');heading.className='route-group-title';heading.textContent=label;if(!label){heading.hidden=true;group.classList.add('route-group-experiment')}const items=document.createElement('div');items.className='route-items';for(const station of entries){const n=String(stations.indexOf(station)+1).padStart(2,'0'),el=document.createElement(station.status==='planned'?'button':'a');el.className='station';el.innerHTML=`<b>${n}</b><span>${station.name}</span>`;if(station.status==='ready'){el.href='#'+station.id;el.dataset.station=station.id;if(station.id===current)el.setAttribute('aria-current','step');el.addEventListener('click',()=>{if($('directory').open)$('directory').close();if(station.id===current){$('stage-title').tabIndex=-1;$('stage-title').focus({preventScroll:true});window.scrollTo({top:Math.max(0,window.scrollY+$('stage-title').getBoundingClientRect().top-24),behavior:reduced.matches?'instant':'smooth'})}})}else if(station.status==='demo'){el.classList.add('demo');el.href=location.protocol==='file:'?'../index.html':'/demo';el.target='_blank';el.rel='noopener';el.innerHTML+='<small class="status">小样 ↗</small>';el.setAttribute('aria-label',n+' 强度，打开已有小样，新标签页')}else{el.type='button';el.disabled=true;el.title='待制作';el.setAttribute('aria-label',n+' '+station.name+'，待制作');el.innerHTML+='<small class="status">待制作</small>'}items.append(el)}group.append(heading,items);target.append(group)}}
+$('directory-open').onclick=()=>$('directory').showModal();$('directory-close').onclick=()=>$('directory').close();$('directory').addEventListener('click',e=>{if(e.target===$('directory')){const b=$('directory').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('directory').close()}});
+function renderScene(){const mounts={mechanical:mountMechanical,cavitation:mountCavitation,thermal:mountThermal,frequency:mountFrequency,intensity:mountIntensity,duty:mountDuty,pulse:mountPulse,compare:mountCompare};const candidate=location.hash.slice(1),id=Object.hasOwn(mounts,candidate)?candidate:'mechanical';if(current===id)return;const first=current===null;cleanup();current=id;if($('directory').open)$('directory').close();$('scene').replaceChildren($('template-'+id).content.cloneNode(true));const index=stations.findIndex(s=>s.id===id),n=String(index+1).padStart(2,'0'),name=stations[index].name;document.title=n+' '+name+' · 超声波互动实验';$('directory-open').textContent=n+' / 08 · 目录';makeNavigation($('route'));makeNavigation($('directory-routes'));const stopScene=mounts[id]()||(()=>{}),stopGuidance=mountGuidance(id);cleanup=()=>{stopGuidance();stopScene()};if(!first){window.scrollTo(0,0);$('stage-title').tabIndex=-1;$('stage-title').focus({preventScroll:true})}}
+
+function mountMechanical(){
+const storageKey='cs05.formal.mechanical.v001';
+const defaults=()=>({amplitude:55,origins:false,wave:true,paused:reduced.matches,time:.43});let state=defaults();
+try{const saved=JSON.parse(sessionStorage.getItem(storageKey));if(saved&&Number.isFinite(saved.amplitude)&&saved.amplitude>=0&&saved.amplitude<=100)state={...state,amplitude:saved.amplitude,origins:!!saved.origins,wave:typeof saved.wave==='boolean'?saved.wave:true,paused:reduced.matches||!!saved.paused}}catch{}
+function save(){try{sessionStorage.setItem(storageKey,JSON.stringify({amplitude:state.amplitude,origins:state.origins,wave:state.wave,paused:state.paused}))}catch{}}
+const views=['medium','tracker'].map(id=>({canvas:$(id),g:$(id).getContext('2d')}));
+if(views.some(v=>!v.g)){$('insight-title').textContent='当前浏览器未能启用动画画布';$('amplitude').disabled=true;$('play').disabled=true;return}
+function circle(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+function line(g,x,y,x2,y2,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function rect(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+const cycles=2.2,frequency=.24,selectedIndex=21,cols=47,selectedU=selectedIndex/(cols-1);
+function phase(u){return TAU*(cycles*u-frequency*state.time)}
+function relativeDisplacement(u){return -state.amplitude/100*Math.sin(phase(u))}
+function drawMedium(v){const {g,w,h}=v;g.clearRect(0,0,w,h);const x0=25,y0=27,tw=w-x0-2,th=h-43,pad=tw*.055,start=x0+pad,travel=tw-pad*2,mid=y0+th/2,A=travel/cycles*.075;
+rect(g,1,mid-35,14,70,5,'#a4c59b');rect(g,15,mid-24,10,48,2,'#829e87');rect(g,x0,y0,tw,th,12,'#dce8d8');g.save();g.beginPath();g.roundRect(x0,y0,tw,th,12);g.clip();
+for(let px=0;px<tw;px+=3){const u=(px-pad)/travel,compression=Math.cos(phase(u))*state.amplitude/100;g.fillStyle=`rgba(45,99,66,${Math.max(0,compression)*.15})`;g.fillRect(x0+px,y0,3,th)}
+const rows=7,dy=(th-40)/(rows-1),radius=Math.max(1.1,Math.min(2.6,travel/220));
+for(let r=0;r<rows;r++){const by=y0+20+r*dy;for(let c=0;c<cols;c++){const u=c/(cols-1),bx=start+u*travel,dx=A*relativeDisplacement(u);if(state.origins){circle(g,bx,by,radius+1,'#f3f5ed');line(g,bx,by,bx+dx,by,'#9bae96',.7)}circle(g,bx+dx,by,radius,'#64866d')}}
+// Pressure is proportional to -d(displacement)/dx: cos(phase) for the existing -sin motion.
+// Plot above the particle field; preserve the orange tracked point on top.
+if(state.wave){const wave=new Path2D(),area=new Path2D(),height=th*.30*state.amplitude/100;area.moveTo(start,mid);
+ for(let j=0;j<=500;j++){const u=j/500,x=start+u*travel,y=mid-height*Math.cos(phase(u));j?wave.lineTo(x,y):wave.moveTo(x,y);area.lineTo(x,y)}
+ area.lineTo(start+travel,mid);area.closePath();g.fillStyle='rgba(36,99,68,.12)';g.fill(area);
+ line(g,start,mid,start+travel,mid,'#819a86',.7);g.strokeStyle='#fcfdf9';g.lineWidth=4.5;g.stroke(wave);g.strokeStyle='#246344';g.lineWidth=2.1;g.stroke(wave);
+}
+const bx=start+selectedU*travel,dx=A*relativeDisplacement(selectedU);g.setLineDash([3,4]);line(g,bx,mid-29,bx,mid+30,'#a64e28');g.setLineDash([]);line(g,bx-A*state.amplitude/100,mid+24,bx+A*state.amplitude/100,mid+24,'#a64e28',1.5);circle(g,bx+dx,mid,8,'#f3f5ed');circle(g,bx+dx,mid,5,'#c16b3e');g.restore();
+g.font='10px "Microsoft YaHei", sans-serif';g.fillStyle='#adc2af';g.textAlign='left';g.fillText(state.amplitude===0?'幅度归零 · 无疏密变化':'压缩与稀疏依次向右传递',x0,15);
+}
+function drawTracker(v){const{g,w,h}=v;g.clearRect(0,0,w,h);const cx=w/2,cy=h*.46,max=w*.34,amp=max*state.amplitude/100,dx=max*relativeDisplacement(selectedU);
+line(g,12,cy,w-12,cy,'#35524b');if(amp>0){line(g,cx-amp,cy,cx+amp,cy,'#b97e58',3);line(g,cx-amp,cy-6,cx-amp,cy+6,'#eaa679');line(g,cx+amp,cy-6,cx+amp,cy+6,'#eaa679')}
+g.setLineDash([3,4]);line(g,cx,cy-26,cx,cy+23,'#adc2af');g.setLineDash([]);circle(g,cx+dx,cy,9,'#f3f5ed');circle(g,cx+dx,cy,6,'#eaa679');g.font='10px "Microsoft YaHei",sans-serif';g.fillStyle='#adc2af';g.textAlign='center';g.fillText('平衡位置',cx,h-8);
+}
+function draw(){if(views[0].w>0)drawMedium(views[0]);if(views[1].w>0)drawTracker(views[1])}
+function resize(){for(const v of views){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}draw()}
+let messageTimer,highlightTimer;
+function explain(){let title,body;if(state.amplitude===0){title='幅度归零，质点回到平衡位置。';body='往复振动与疏密变化一起消失。重新增加幅度，观察同一个橙色质点。'}else if(state.amplitude>=75){title='往复范围更大，传播节奏不变。';body='质点左右移动得更远，压缩与稀疏的对比也更明显。这里仅改变振幅，波长和传播节奏保持相同。'}else if(state.amplitude<=30){title='幅度很小，质点仍在原位附近往复。';body='看下方的放大追踪：橙色质点仍围绕虚线运动，疏密变化继续向右传播。'}else{title='向前的是波，质点在原位附近往复。';body='橙色质点围绕虚线左右移动；相邻质点依次振动，让压缩与稀疏的变化向右传播。'}$('insight-title').textContent=title;$('insight-description').textContent=body}
+function update(announce=true){$('amplitude').value=state.amplitude;$('amplitude-value').textContent=state.amplitude;$('amplitude').style.setProperty('--progress',state.amplitude+'%');$('amplitude').setAttribute('aria-valuetext',state.amplitude+'，相对振动幅度');$('origins').checked=state.origins;$('mechanical-wave').checked=state.wave;$('mechanical-wave-legend').hidden=!state.wave;$('mechanical-wave-note').textContent=state.wave?'曲线上下表示声压起伏；质点仍沿左右方向运动。':'曲线已隐藏，观察质点的左右往复与组织疏密变化。';$('medium').setAttribute('aria-label',state.wave?'声压曲线叠在纵向运动的质点上，曲线波峰对应压缩，曲线起伏不是质点的上下运动。':'纵波示意：疏密变化向右传播，橙色质点在平衡位置附近左右往复。');document.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.value)===state.amplitude));$('play').textContent=state.paused?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',state.paused?'继续动画':'暂停动画');$('live').classList.toggle('paused',state.paused);$('live-label').textContent=state.paused?'已暂停':state.amplitude===0?'幅度为零':'慢速演示';clearTimeout(messageTimer);if(announce)messageTimer=setTimeout(explain,180);else explain();draw();save()}
+function setAmplitude(value){state.amplitude=Number(value);$('experiment').classList.add('adjusting');clearTimeout(highlightTimer);highlightTimer=setTimeout(()=>$('experiment').classList.remove('adjusting'),900);update()}
+$('amplitude').addEventListener('input',e=>setAmplitude(e.target.value));document.querySelectorAll('[data-value]').forEach(b=>b.addEventListener('click',()=>setAmplitude(b.dataset.value)));
+$('mechanical-wave').onchange=e=>{state.wave=e.target.checked;update(false)};
+$('origins').onchange=e=>{state.origins=e.target.checked;update()};$('play').onclick=()=>{state.paused=!state.paused;update()};$('reset').onclick=()=>{state=defaults();clearTimeout(highlightTimer);$('experiment').classList.remove('adjusting');update(false)};
+function onReduced(e){if(e.matches){state.paused=true;update()}}reduced.addEventListener('change',onReduced);
+let previous=null,raf;function frame(now){if(previous!==null&&!state.paused&&!document.hidden)state.time+=Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden)draw();raf=requestAnimationFrame(frame)}
+const observer=new ResizeObserver(resize);observer.observe($('experiment'));window.addEventListener('resize',resize);resize();update(false);raf=requestAnimationFrame(frame);
+
+return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',resize);reduced.removeEventListener('change',onReduced);clearTimeout(messageTimer);clearTimeout(highlightTimer)};
+
+}
+
+function mountCavitation(){
+ const key='cs05.formal.cavitation.v001';
+ const defaults=()=>({mode:'stable',drive:55,progress:0,reference:true,paused:reduced.matches,time:.68});let state=defaults();
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&['stable','collapse'].includes(s.mode)&&Number.isFinite(s.drive)&&s.drive>=0&&s.drive<=100&&Number.isFinite(s.progress)&&s.progress>=0&&s.progress<=100)state={...state,...s,reference:!!s.reference,paused:reduced.matches||!!s.paused,time:.68}}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify({mode:state.mode,drive:state.drive,progress:state.progress,reference:state.reference,paused:state.paused}))}catch{}}
+ const views=['bubble','bubble-trace'].map(id=>({canvas:$(id),g:$(id).getContext('2d')}));
+ if(views.some(v=>!v.g)){$('insight-title').textContent='当前浏览器未能启用动画画布';$('bubble-control').disabled=true;$('play').disabled=true;return ()=>{}}
+ const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+ const collapse=()=>state.mode==='collapse';
+ function collapseRadius(p){return p<.50?1+.8*ease(p/.5):p<.65?1.8-1.70*ease((p-.5)/.15):.10+.035*Math.exp(-(p-.65)*16)*Math.sin((p-.65)*65)}
+ function radiusAt(p){return collapse()?collapseRadius(p):1-.28*(state.drive/100)*Math.sin(TAU*p)}
+ function progress(){return collapse()?state.progress/100:(state.time/4)%1}
+ function circle(g,x,y,r,color,stroke,width=1){g.beginPath();g.arc(x,y,Math.max(.1,r),0,TAU);if(color){g.fillStyle=color;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
+ function line(g,x,y,x2,y2,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ function rect(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function arrow(g,x1,y1,x2,y2,color){line(g,x1,y1,x2,y2,color,1.5);const a=Math.atan2(y2-y1,x2-x1);line(g,x2,y2,x2-5*Math.cos(a-.5),y2-5*Math.sin(a-.5),color,1.5);line(g,x2,y2,x2-5*Math.cos(a+.5),y2-5*Math.sin(a+.5),color,1.5)}
+ function bubbleDraw(v){const{g,w,h}=v;if(!w)return;g.clearRect(0,0,w,h);const cx=w*.53,cy=h*.53,R=Math.min(h*.22,w*.16),p=progress(),ratio=radiusAt(p),r=R*ratio;
+  rect(g,2,13,w-4,h-23,12,'#dce8d8');g.save();g.beginPath();g.roundRect(2,13,w-4,h-23,12);g.clip();
+  const moving=collapse()?0:state.drive/100;
+  for(let ix=0;ix<w;ix+=4){const pressure=Math.sin(TAU*(p-(ix-cx)/(w*.78)));g.fillStyle=`rgba(54,102,70,${Math.max(0,pressure)*moving*.09})`;g.fillRect(ix,13,4,h-23)}
+  // A sparse liquid texture stays outside the largest possible bubble: no particles pass through its interior.
+  for(let row=0;row<6;row++)for(let col=0;col<24;col++){const x=14+col*(w-28)/23,y=30+row*(h-58)/5;if(Math.hypot(x-cx,y-cy)>R*1.9+7)circle(g,x,y,1.1,'#abc1a7')}
+  if(collapse()&&p>=.65&&p<.90){const wave=(p-.65)/.25;circle(g,cx,cy,R*(.3+wave*2),null,`rgba(166,78,40,${(1-wave)*.65})`,2)}
+  const fill=g.createRadialGradient(cx-r*.3,cy-r*.4,r*.08,cx,cy,r);fill.addColorStop(0,'#fffef2');fill.addColorStop(.7,'#f7ecdb');fill.addColorStop(1,'#ebc6a4');circle(g,cx,cy,r,fill,'#b5663c',2.2);
+  if(r>7){g.beginPath();g.arc(cx,cy,r*.72,3.65,4.65);g.strokeStyle='#fffef4';g.lineWidth=2.5;g.stroke()}
+  if(state.reference){g.setLineDash([3,4]);circle(g,cx,cy,R,null,'#53786b',1);g.setLineDash([])}
+  const delta=collapse()?(p<.5?1:p<.65?-1:0):-Math.cos(TAU*p),visible=collapse()?p<.65:state.drive>0;
+  if(visible&&Math.abs(delta)>.12){for(let i=0;i<4;i++){const a=TAU*i/4,near=r+7,far=r+19,from=delta>0?near:far,to=delta>0?far:near;arrow(g,cx+Math.cos(a)*from,cy+Math.sin(a)*from,cx+Math.cos(a)*to,cy+Math.sin(a)*to,delta>0?'#53786b':'#a64e28')}}
+  g.restore();g.font='10px "Microsoft YaHei",sans-serif';g.fillStyle='#53786b';g.textAlign='left';g.fillText('液体',13,29);
+  let phaseLabel;if(collapse())phaseLabel=p<.5?'膨胀阶段':p<.65?'快速塌陷':p<.9?'局部扰动':'单次过程结束';else phaseLabel=state.drive===0?'无起伏':delta>0?'膨胀中':'收缩中';
+  g.textAlign='right';g.fillStyle='#a64e28';g.fillText(phaseLabel,w-14,29);
+ }
+ function traceDraw(v){const{g,w,h}=v;if(!w)return;g.clearRect(0,0,w,h);const left=12,right=w-10,top=12,bottom=h-22,x=p=>left+p*(right-left),y=r=>bottom-r/2*(bottom-top),p=progress();
+  g.font='9px "Microsoft YaHei",sans-serif';g.fillStyle='#adc2af';g.textAlign='left';g.fillText('大',0,12);g.fillText('小',0,bottom+2);
+  if(state.reference){g.setLineDash([3,4]);line(g,left,y(1),right,y(1),'#648278');g.setLineDash([])}
+  g.beginPath();for(let i=0;i<=180;i++){const u=i/180;i?g.lineTo(x(u),y(radiusAt(u))):g.moveTo(x(u),y(radiusAt(u)))}g.strokeStyle='#eaa679';g.lineWidth=1.8;g.stroke();
+  line(g,x(p),top-3,x(p),bottom+3,'#809e8c',.8);circle(g,x(p),y(radiusAt(p)),4,'#eaa679','#f3f5ed',1.5);
+  g.fillStyle='#adc2af';g.textAlign='left';g.fillText(collapse()?'开始':'一个胀缩周期',left,h-5);g.textAlign='right';g.fillText(collapse()?'结束':'时间 →',right,h-5);
+ }
+ function draw(){bubbleDraw(views[0]);traceDraw(views[1])}
+ function resize(){for(const v of views){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}draw()}
+ let textTimer,highlightTimer;
+ function explain(){let title,body;if(collapse()){title='先膨胀，再在短时间内塌陷。';body='这是惯性空化的一次过程示意。拖动进度可停在任意一刻观察；它不表示反复胀缩必然升级为塌陷。'}else if(state.drive===0){title='声压起伏归零，气泡保持初始大小。';body='本示意中的驱动停止，气泡大小曲线变成水平线。增加起伏，再观察气泡边缘。'}else{title=state.drive>=75?'起伏加大，气泡的胀缩更明显。':'气泡反复变大、变小。';body='在适当条件下，气泡可以保持反复振荡。这里固定气泡和介质条件，只放大比较周期性胀缩。'}$('insight-title').textContent=title;$('insight-description').textContent=body}
+ function display(){const c=collapse(),val=c?Math.round(state.progress):state.drive,done=c&&state.progress>=100;
+  $('bubble-control').value=val;$('bubble-value').textContent=val;$('bubble-control').style.setProperty('--progress',val+'%');$('bubble-control').setAttribute('aria-valuetext',c?val+'%，单次塌陷观察进度':val+'，相对声压起伏');
+  $('play').textContent=done?'↻ 再看一次':state.paused?(c?'▶ 播放一次':'▶ 继续'):'Ⅱ 暂停';$('play').setAttribute('aria-label',done?'重新播放塌陷':state.paused?(c?'播放单次塌陷':'继续动画'):'暂停动画');
+  $('live').classList.toggle('paused',state.paused);$('live-label').textContent=done?'单次结束':state.paused?'已暂停':c?'单次慢放':state.drive===0?'起伏为零':'慢速演示';
+ }
+ function update(instant=false){const c=collapse();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===state.mode));$('bubble-reference').checked=state.reference;
+  $('control-label').textContent=c?'拖动 · 观察进度':'调节 · 声压起伏';$('control-hint').textContent=c?'单次塌陷，可逐帧观察':'观察气泡胀缩';$('value-unit').textContent=c?'%':'/ 100';$('scale-help').textContent=c?'进度刻度，不代表声压或剂量':'相对示意刻度，不是空化阈值';
+  $('tick-start').textContent=c?'开始':'0';$('tick-middle').textContent=c?'膨胀最大':'50';$('tick-end').textContent=c?'结束':'100';$('bubble-presets').hidden=c;
+  $('bubble-hint').textContent=c?'拖动进度，慢看一次塌陷':'调节起伏，看气泡边缘';$('bubble-condition').textContent=c?'特定条件 · 单次示意':'已有微气泡 · 放大示意';$('behavior-caption').textContent=c?'一次膨胀 → 塌陷':'周期性胀缩';
+  $('detail-title').textContent=c?'大小变化，陡然转折':'气泡大小，来回变化';$('detail-copy').innerHTML=c?'亮点标记当前进度<br>这一过程不会自动循环':'曲线与上方气泡同步<br>虚线代表初始大小';$('mode-note').textContent=c?'此入口单独演示塌陷，不以某个滑块值作为触发阈值。':'存在适当的气泡，是观察这一过程的前提。';
+  $('guide-one').innerHTML=c?'先拖到<b>膨胀最大</b>，再慢慢向右。':'看<b>橙色边缘</b>：气泡在变大，还是变小？';$('guide-two').innerHTML=c?'留意<b>曲线的陡降</b>，对应气泡的快速收缩。':'再选“骤然塌陷”，观察<b>另一种行为</b>。';
+  $('bubble').setAttribute('aria-label',c?'一次气泡膨胀后快速塌陷的放大示意，可通过进度滑块逐步观察。':'液体中一个放大的气泡，随声压起伏反复膨胀、收缩。');$('bubble-trace').setAttribute('aria-label',c?'单次塌陷的气泡大小曲线，先升后陡降；亮点对应当前观察进度。':'一个周期内气泡大小的变化，亮点表示当前时刻。');
+  document.querySelectorAll('[data-drive]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.drive)===state.drive));display();clearTimeout(textTimer);if(instant)explain();else textTimer=setTimeout(explain,160);draw();save();
+ }
+ function highlight(){$('experiment').classList.add('adjusting');clearTimeout(highlightTimer);highlightTimer=setTimeout(()=>$('experiment').classList.remove('adjusting'),900)}
+ $('bubble-control').oninput=e=>{if(collapse()){state.progress=Number(e.target.value);state.paused=true}else state.drive=Number(e.target.value);highlight();update()};
+ document.querySelectorAll('[data-drive]').forEach(b=>b.onclick=()=>{state.drive=Number(b.dataset.drive);highlight();update()});
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(state.mode===b.dataset.mode)return;state.mode=b.dataset.mode;state.paused=collapse()?true:reduced.matches;update(true)});
+ $('bubble-reference').onchange=e=>{state.reference=e.target.checked;update()};$('play').onclick=()=>{if(collapse()&&state.progress>=100){state.progress=0;state.paused=false}else state.paused=!state.paused;update()};$('reset').onclick=()=>{state=defaults();clearTimeout(highlightTimer);$('experiment').classList.remove('adjusting');update(true)};
+ function onReduced(e){if(e.matches){state.paused=true;update()}}reduced.addEventListener('change',onReduced);
+ let previous=null,raf;function frame(now){const dt=previous===null?0:Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden){if(collapse()){state.progress=Math.min(100,state.progress+dt/6*100);if(state.progress>=100){state.paused=true;save()}display()}else state.time+=dt;draw()}raf=requestAnimationFrame(frame)}
+ const observer=new ResizeObserver(resize);observer.observe($('experiment'));window.addEventListener('resize',resize);resize();update(true);raf=requestAnimationFrame(frame);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',resize);reduced.removeEventListener('change',onReduced);clearTimeout(textTimer);clearTimeout(highlightTimer)};
+}
+
+function mountThermal(){
+ const key='cs05.formal.thermal.v001',defaults=()=>({input:60,cooling:'slow',on:true,paused:reduced.matches,heat:0,time:0,history:[[0,0]]});let state=defaults();
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Number.isFinite(s.input)&&s.input>=0&&s.input<=100&&['slow','fast'].includes(s.cooling)&&Number.isFinite(s.heat)&&s.heat>=0&&s.heat<=1&&Number.isFinite(s.time)&&s.time>=0&&Array.isArray(s.history)&&s.history.length<=302&&s.history.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&p[0]>=0&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=1))state={...s,on:!!s.on,paused:reduced.matches||!!s.paused}}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ const views=['thermal','heat-trace'].map(id=>({canvas:$(id),g:$(id).getContext('2d')}));if(views.some(v=>!v.g)){$('insight-title').textContent='当前浏览器未能启用动画画布';$('heat-input').disabled=true;$('play').disabled=true;return ()=>{}}
+ const cooling=()=>state.cooling==='fast'?.32:.14,drive=()=>state.on?state.input/100:0,rate=()=>.12*drive()-cooling()*state.heat;
+ function circle(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+ function line(g,x,y,x2,y2,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ function rect(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function arrow(g,x1,y1,x2,y2,color){line(g,x1,y1,x2,y2,color,1.5);const a=Math.atan2(y2-y1,x2-x1);line(g,x2,y2,x2-5*Math.cos(a-.5),y2-5*Math.sin(a-.5),color,1.5);line(g,x2,y2,x2-5*Math.cos(a+.5),y2-5*Math.sin(a+.5),color,1.5)}
+ function drawTissue(v){const{g,w,h}=v;if(!w)return;g.clearRect(0,0,w,h);const x0=32,y0=30,tw=w-x0-3,th=h-64,cx=x0+tw*.48,cy=y0+th*.45;
+  rect(g,2,cy-30,17,60,5,drive()>0?'#eaa679':'#6d8a7a');rect(g,19,cy-22,13,44,3,'#9ab298');rect(g,x0,y0,tw,th,12,'#dce8d8');g.save();g.beginPath();g.roundRect(x0,y0,tw,th,12);g.clip();
+  g.fillStyle='#c0d1b6';g.fillRect(x0,y0,9,th);for(let row=0;row<6;row++){const y=y0+15+row*(th-30)/5;line(g,x0+16,y,x0+tw-10,y,'#bfceba',.6);for(let col=0;col<22;col++)circle(g,x0+20+col*(tw-33)/21,y,1.1,'#9aaf96')}
+  g.save();g.translate(cx,cy);g.scale(tw*.55,th*.67);const gradient=g.createRadialGradient(0,0,0,0,0,1);gradient.addColorStop(0,`rgba(193,91,47,${state.heat*.92})`);gradient.addColorStop(.55,`rgba(234,166,121,${state.heat*.78})`);gradient.addColorStop(1,'rgba(234,166,121,0)');g.fillStyle=gradient;g.fillRect(-1,-1,2,2);g.restore();
+  if(drive()>0)for(let i=0;i<5;i++){const u=(state.time*.17+i/5)%1,x=x0+10+u*(tw-25);g.beginPath();g.ellipse(x,cy,9,th*.28,0,-1.15,1.15);g.strokeStyle=`rgba(166,78,40,${Math.sin(Math.PI*u)*(1-u*.65)*drive()*.85})`;g.lineWidth=1.8;g.stroke()}
+  // A schematic vessel represents one heat-removal route; its flow speed is not a measured perfusion rate.
+  const vy=y0+th*.82;g.beginPath();for(let j=0;j<=50;j++){const x=x0+j*tw/50,y=vy+Math.sin(j/50*Math.PI*2)*3;j?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='#f3f5ed';g.lineWidth=10;g.stroke();g.strokeStyle='#8da997';g.lineWidth=6;g.stroke();
+  for(let i=0;i<6;i++){const u=(state.time*.10+i/6)%1,x=x0+u*tw,y=vy+Math.sin(u*Math.PI*2)*3;circle(g,x,y,1.5,'#f3f5ed')}
+  if(state.heat>.006){const opacity=Math.min(.85,state.heat*1.5),move=(state.time*.25)%1;for(let i=0;i<3;i++){const angle=-Math.PI*.8+i*Math.PI*.3,inner=22+move*12,outer=inner+12;arrow(g,cx+Math.cos(angle)*inner,cy+Math.sin(angle)*inner,cx+Math.cos(angle)*outer,cy+Math.sin(angle)*outer,`rgba(166,78,40,${opacity})`)}}
+  g.restore();g.font='10px "Microsoft YaHei",sans-serif';g.fillStyle='#adc2af';g.textAlign='left';g.fillText('组织内部 · 吸收与散热并存',x0,17);g.fillText('血流与热传导带走热量',x0,h-12);
+ }
+ function drawTrace(v){const{g,w,h}=v;if(!w)return;g.clearRect(0,0,w,h);const left=9,right=w-9,top=10,bottom=h-22,end=Math.max(30,state.time),start=end-30,x=t=>left+(t-start)/30*(right-left),y=q=>bottom-q*(bottom-top);
+  line(g,left,bottom,right,bottom,'#6a877a');g.setLineDash([3,4]);line(g,left,y(.5),right,y(.5),'#35524b');g.setLineDash([]);
+  const data=state.history.filter(p=>p[0]>=start);g.beginPath();data.forEach((p,i)=>i?g.lineTo(x(p[0]),y(p[1])):g.moveTo(x(p[0]),y(p[1])));if(!data.length)g.moveTo(x(state.time),y(state.heat));g.lineTo(x(state.time),y(state.heat));g.strokeStyle='#eaa679';g.lineWidth=2;g.stroke();circle(g,x(state.time),y(state.heat),3.5,'#eaa679');
+  g.font='9px "Microsoft YaHei",sans-serif';g.fillStyle='#adc2af';g.textAlign='left';g.fillText('温升',left,9);g.fillText(start===0?'初始':'较早',left,h-5);g.textAlign='right';g.fillText('演示时间 →',right,h-5);
+ }
+ function draw(){drawTissue(views[0]);drawTrace(views[1])}
+ function resize(){for(const v of views){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}draw()}
+ function trend(){if(state.heat<.004&&drive()===0)return 'initial';if(Math.abs(rate())<.0015)return 'balance';return rate()>0?'warming':'cooling'}
+ let lastTrend='',textTimer,highlightTimer;
+ function explain(){let title,body;const t=trend();if(drive()===0){title=state.heat<.004?'输入归零，组织接近初始状态。':'停止输入，已有热量逐渐散去。';body='停止声能输入不等于立刻冷却。只要演示继续，颜色会逐渐变淡，温升曲线慢慢回落。'}else if(t==='cooling'){title='输入还在，但散热暂时更多。';body='降低输入或增强散热后，已经积累的热量可能开始减少。观察曲线逐步靠近新的平衡。'}else if(t==='balance'){title='吸收产热与散热，逐渐接近平衡。';body='在这个固定条件的简化示意里，温升趋于平缓；改变输入或散热条件，趋势也会改变。'}else{title='一边吸收产热，一边散去热量。';body='输入维持一段时间，热量逐渐积累。可以试着切换散热快慢，再停止输入，观察同一条曲线。'}$('insight-title').textContent=title;$('insight-description').textContent=body}
+ function readings(){const t=trend();$('thermal-trend').textContent=state.paused?'已暂停 · 温升保持':t==='warming'?'热量积累 · 温升上升':t==='cooling'?'热量散去 · 温升回落':t==='balance'?'产热与散热趋于平衡':'接近初始状态';$('heat-meter').setAttribute('aria-valuenow',(state.heat*100).toFixed(2));$('heat-meter').textContent=(state.heat*100).toFixed(2);if(t!==lastTrend){lastTrend=t;explain()}}
+ function update(){const input=drive();$('heat-input').value=state.input;$('heat-input-value').textContent=state.input;$('heat-input').style.setProperty('--progress',state.input+'%');$('heat-input').setAttribute('aria-valuetext',state.input+'，相对声能输入'+(state.on?'':'，当前输入已关闭'));$('heat-control-hint').textContent=state.on?'保持其他条件不变':'输入已关闭 · 可先设定数值';
+  $('source-toggle').textContent=state.on?'■ 停止声能输入':'▶ 恢复声能输入';$('source-toggle').setAttribute('aria-pressed',state.on);$('thermal-hint').textContent=input>0?'声能输入 → 吸收产热':'声能已停止 · 继续观察散热';$('play').textContent=state.paused?'▶ 继续演示':'Ⅱ 暂停演示';$('play').setAttribute('aria-label',state.paused?'继续演示':'暂停演示');$('live').classList.toggle('paused',state.paused);$('live-label').textContent=state.paused?'已暂停':input>0?'输入中':'散热观察';
+  document.querySelectorAll('[data-heat]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.heat)===state.input));document.querySelectorAll('[data-cooling]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cooling===state.cooling));readings();clearTimeout(textTimer);textTimer=setTimeout(explain,160);draw();save();
+ }
+ function setInput(n){state.input=n;clearTimeout(highlightTimer);$('experiment').classList.add('adjusting');highlightTimer=setTimeout(()=>$('experiment').classList.remove('adjusting'),900);update()}
+ $('heat-input').oninput=e=>setInput(Number(e.target.value));document.querySelectorAll('[data-heat]').forEach(b=>b.onclick=()=>setInput(Number(b.dataset.heat)));document.querySelectorAll('[data-cooling]').forEach(b=>b.onclick=()=>{state.cooling=b.dataset.cooling;update()});
+ $('source-toggle').onclick=()=>{state.on=!state.on;update()};$('play').onclick=()=>{state.paused=!state.paused;update()};$('reset').onclick=()=>{state=defaults();sampleAt=0;lastTrend='';clearTimeout(highlightTimer);$('experiment').classList.remove('adjusting');update()};
+ function onReduced(e){if(e.matches){state.paused=true;update()}}reduced.addEventListener('change',onReduced);
+ let previous=null,raf,sampleAt=state.time;function frame(now){const dt=previous===null?0:Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden){const k=cooling(),target=.12*drive()/k;state.heat=target+(state.heat-target)*Math.exp(-k*dt);state.time+=dt;if(state.time-sampleAt>=.10){sampleAt=state.time;state.history.push([state.time,state.heat]);if(state.history.length>301)state.history.shift();readings()}draw()}raf=requestAnimationFrame(frame)}
+ const observer=new ResizeObserver(resize);observer.observe($('experiment'));window.addEventListener('resize',resize);resize();update();raf=requestAnimationFrame(frame);
+ const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('pagehide',onPageHide);reduced.removeEventListener('change',onReduced);clearTimeout(textTimer);clearTimeout(highlightTimer)};
+}
+
+function mountFrequency(){
+ const key='cs05.formal.frequency.v001',defaults=()=>({frequency:3,mode:'tissue',attenuation:false,paused:reduced.matches,referencePhase:.12,variablePhase:.36});let state=defaults();
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Number.isFinite(s.frequency)&&s.frequency>=1&&s.frequency<=3&&['time','tissue'].includes(s.mode)&&Number.isFinite(s.referencePhase)&&Number.isFinite(s.variablePhase))state={...s,attenuation:!!s.attenuation,paused:reduced.matches||!!s.paused}}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ const views=[{canvas:$('frequency-reference'),reference:true},{canvas:$('frequency-variable'),reference:false}];for(const v of views)v.g=v.canvas.getContext('2d');if(views.some(v=>!v.g)){$('insight-title').textContent='当前浏览器未能启用动画画布';$('frequency-input').disabled=true;$('play').disabled=true;return ()=>{}}
+ let blend=state.mode==='tissue'?1:0;
+ const cols=49,trackIndex=18,trackU=trackIndex/(cols-1);
+ function circle(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+ function line(g,x,y,x2,y2,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ function rect(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function drawRow(v){const {g,w,h}=v;if(!w)return;g.clearRect(0,0,w,h);const f=v.reference?1:state.frequency,phase=v.reference?state.referencePhase:state.variablePhase,col=v.reference?'#246344':'#a64e28',light=v.reference?'#a4c59b':'#eaa679',x0=25,L=w-28,start=x0+12,end=w-13,travel=end-start,mid=(h-18)/2,th=h-35,y0=mid-th/2,peak=th*.31;
+  const decay=state.mode==='tissue'&&state.attenuation?.6*f:0,envelope=u=>Math.exp(-decay*u),angle=u=>TAU*(2*f*u-phase);
+  g.save();g.globalAlpha=1-blend;rect(g,x0,y0,L,th,10,'#183c36');for(let i=0;i<5;i++)line(g,start+i*travel/4,y0+6,start+i*travel/4,y0+th-6,'#35524b',.6);g.restore();
+  g.save();g.globalAlpha=blend;rect(g,1,mid-th*.25,14,th*.5,4,light);rect(g,15,mid-th*.16,10,th*.32,2,'#829e87');rect(g,x0,y0,L,th,10,'#dce8d8');g.beginPath();g.roundRect(x0,y0,L,th,10);g.clip();
+  for(let j=0;j<L;j+=3){const u=(j-12)/travel;g.fillStyle=`rgba(45,99,66,${Math.max(0,Math.cos(angle(u)))*envelope(Math.max(0,u))*.09})`;g.fillRect(x0+j,y0,3,th)}
+  for(let r=0;r<5;r++){const by=y0+12+r*(th-24)/4;for(let c=0;c<cols;c++){const u=c/(cols-1),bx=start+u*travel,dx=-(travel*.022/f)*envelope(u)*Math.sin(angle(u));circle(g,bx+dx,by,Math.max(.75,Math.min(2,travel/330)),'#719178')}}
+  const bx=start+trackU*travel,by=y0+th-12,dx=-(travel*.022/f)*envelope(trackU)*Math.sin(angle(trackU));g.setLineDash([2,3]);line(g,bx,by-8,bx,by+8,col);g.setLineDash([]);circle(g,bx+dx,by,4.5,'#f3f5ed');circle(g,bx+dx,by,3,light);g.restore();
+  line(g,start,mid,end,mid,blend>.5?'#9caf97':'#648278',.7);
+  const path=new Path2D();for(let j=0;j<=600;j++){const u=j/600,x=start+u*travel,y=mid-peak*envelope(u)*Math.cos(angle(u));j?path.lineTo(x,y):path.moveTo(x,y)}g.strokeStyle=blend>.5?'#f3f5ed':'#102d2b';g.lineWidth=4.5;g.stroke(path);g.strokeStyle=blend>.5?col:light;g.lineWidth=2;g.stroke(path);
+  if(decay){g.setLineDash([3,4]);for(const sign of [-1,1]){g.beginPath();for(let j=0;j<=150;j++){const u=j/150,x=start+u*travel,y=mid+sign*peak*envelope(u);j?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='#648278';g.lineWidth=.8;g.stroke()}g.setLineDash([])}
+  g.font='9px "Microsoft YaHei",sans-serif';g.fillStyle='#adc2af';g.textAlign='left';g.fillText(state.mode==='time'?'窗口起点':'组织入口',x0,h-3);g.textAlign='right';g.fillText(state.mode==='time'?'同长时间窗 · 2 μs':'位置 →',w-4,h-3);
+ }
+ function draw(){views.forEach(drawRow)}
+ function resize(){for(const v of views){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}draw()}
+ let textTimer,highlightTimer;
+ function explain(){let title,body;if(state.mode==='time'){title=state.frequency===1?'相同频率，同一时间内的次数相同。':'同样长的时间里，振动次数更多。';body=`参考组每秒振动100万次，调节组每秒振动${Math.round(state.frequency*100)}万次。两图使用相同长度的时间窗口，慢放倍率也相同。`}else if(state.attenuation){title=state.frequency===1?'频率相同时，两组采用相同衰减趋势。':'频率升高，衰减通常也更快。';body='虚线包络帮助看清幅度随位置减小的趋势。这里使用简化包络，不代表实际穿透深度；入口声压幅度仍相同。'}else{title=state.frequency===1?'频率相同，波长与振动节奏也相同。':'频率更高，波峰更密；传播速度保持相同。';body='同一介质、相同声速下，频率越高，波长越短。曲线的上下起伏表示声压变化，组织质点仍沿水平方向往复。'}$('insight-title').textContent=title;$('insight-description').textContent=body}
+ function update(instant=false){const f=state.frequency,tissue=state.mode==='tissue';$('frequency-input').value=f;$('frequency-value').textContent=f.toFixed(1);$('frequency-row-value').textContent=f.toFixed(1);$('frequency-input').style.setProperty('--progress',((f-1)/2*100)+'%');$('frequency-input').setAttribute('aria-valuetext',f.toFixed(1)+'兆赫，每秒'+Math.round(f*100)+'万次');$('frequency-ratio').textContent=f.toFixed(1)+'×';$('wavelength-ratio').textContent=(1/f).toFixed(2)+'×';$('frequency-attenuation').checked=state.attenuation;$('frequency-attenuation').disabled=!tissue;
+  document.querySelectorAll('[data-frequency]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.frequency)===f));document.querySelectorAll('[data-frequency-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.frequencyMode===state.mode));$('play').textContent=state.paused?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',state.paused?'继续动画':'暂停动画');$('live').classList.toggle('paused',state.paused);$('live-label').textContent=state.paused?'已暂停':'同倍率慢放';$('frequency-caption').textContent=tissue?'曲线表示声压，质点左右往复；两组波向右传播的速度相同。':'横轴是时间；两组入口声压幅度相同，对比同一时间窗里的次数。';
+  for(const v of views)v.canvas.setAttribute('aria-label',`${v.reference?'参考':'调节'}组${v.reference?'1':f.toFixed(1)}兆赫，${tissue?'组织中的纵向质点运动叠加声压波形':'相同2微秒时间窗中的声压曲线'}。`);
+  clearTimeout(textTimer);if(instant)explain();else textTimer=setTimeout(explain,160);draw();save();
+ }
+ function setFrequency(n){state.variablePhase+=2*(n-state.frequency)*trackU;state.frequency=n;clearTimeout(highlightTimer);$('experiment').classList.add('adjusting');highlightTimer=setTimeout(()=>$('experiment').classList.remove('adjusting'),900);update()}
+ $('frequency-input').oninput=e=>setFrequency(Number(e.target.value));document.querySelectorAll('[data-frequency]').forEach(b=>b.onclick=()=>setFrequency(Number(b.dataset.frequency)));document.querySelectorAll('[data-frequency-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.frequencyMode;if(reduced.matches)blend=state.mode==='tissue'?1:0;update(true)});
+ $('frequency-attenuation').onchange=e=>{state.attenuation=e.target.checked;update()};$('play').onclick=()=>{state.paused=!state.paused;update()};$('reset').onclick=()=>{state=defaults();blend=1;clearTimeout(highlightTimer);$('experiment').classList.remove('adjusting');update(true)};
+ function onReduced(e){if(e.matches){state.paused=true;blend=state.mode==='tissue'?1:0;update()}}reduced.addEventListener('change',onReduced);
+ let previous=null,raf;function frame(now){const dt=previous===null?0:Math.min((now-previous)/1000,.05);previous=now;const target=state.mode==='tissue'?1:0,transition=Math.abs(blend-target)>.001;if(transition){blend+=Math.sign(target-blend)*Math.min(Math.abs(target-blend),dt/.35)}if(!state.paused&&!document.hidden){state.referencePhase=(state.referencePhase+.25*dt)%1;state.variablePhase=(state.variablePhase+.25*state.frequency*dt)%1}if((!state.paused&&!document.hidden)||transition)draw();raf=requestAnimationFrame(frame)}
+ const observer=new ResizeObserver(resize);observer.observe($('experiment'));window.addEventListener('resize',resize);resize();update(true);raf=requestAnimationFrame(frame);const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('pagehide',onPageHide);reduced.removeEventListener('change',onReduced);clearTimeout(textTimer);clearTimeout(highlightTimer)};
+}
+
+
+function mountIntensity(){
+ 'use strict';
+ const slider=$('intensity'),key='cs05.formal.intensity.v001';
+ const state={intensity:64,fill:true,track:false,paused:reduced.matches,time:1.4};
+ try{const saved=JSON.parse(sessionStorage.getItem(key));if(saved&&Number.isFinite(saved.intensity)&&saved.intensity>=0&&saved.intensity<=100&&Number.isFinite(saved.time)&&saved.time>=0)Object.assign(state,{intensity:saved.intensity,fill:!!saved.fill,track:!!saved.track,paused:reduced.matches||!!saved.paused,time:saved.time})}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ const REF=9;
+ const colors={tissue:'#dce8d8',grid:'#becfbb',dot:'#698a72',edge:'#c3b49b',zero:'#819a86',fill:'rgba(36,99,68,.30)',halo:'#f3f5ed',ref:'#246344',variable:'#a64e28',sourceRef:'#a4c59b',sourceVariable:'#eaa679',coupling:'#829e87'};
+ const views=[{canvas:$('reference'),reference:true},{canvas:$('variable'),reference:false}];
+ for(const v of views){v.g=v.canvas.getContext('2d');if(!v.g){$('insight-title').textContent='当前浏览器未能启用动画画布';slider.disabled=true;$('play').disabled=true;return ()=>{}}}
+ function round(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function dot(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+ function resize(v){const box=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=box.width;v.h=box.height;v.canvas.width=Math.round(v.w*dpr);v.canvas.height=Math.round(v.h*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}
+ function drawRow(v){
+  const {g,w,h}=v;if(!w||!h)return;g.clearRect(0,0,w,h);
+  const value=v.reference?REF:state.intensity,a=Math.sqrt(value/100),y=h/2,x0=29,end=w-2,L=end-x0,start=x0+11,travel=L-23,hh=h*.72,peak=hh*.40;
+  const col=v.reference?colors.ref:colors.variable,source=v.reference?colors.sourceRef:colors.sourceVariable;
+  round(g,2,y-hh*.29,18,hh*.58,5,source);round(g,20,y-hh*.20,10,hh*.40,2,colors.coupling);
+  round(g,x0,y-hh/2,L,hh,12,colors.tissue);g.save();g.beginPath();g.roundRect(x0,y-hh/2,L,hh,12);g.clip();
+  g.fillStyle=colors.edge;g.fillRect(x0,y-hh/2,7,hh);
+  const cols=Math.max(22,Math.min(55,Math.floor(travel/14))),dy=hh*.17;
+  for(let r=-2;r<=2;r++){
+   g.beginPath();g.moveTo(start,y+r*dy);g.lineTo(end-10,y+r*dy);g.strokeStyle=colors.grid;g.lineWidth=.7;g.stroke();
+   for(let c=0;c<cols;c++){const u=(c+.5)/cols,bx=start+u*travel,phase=TAU*(3*u-state.time*.30),dx=-hh*.075*a*Math.exp(-.85*u)*Math.sin(phase);dot(g,bx+dx,y+r*dy,Math.max(1.4,Math.min(2.3,travel/280)),colors.dot)}
+  }
+  const wave=new Path2D(),area=new Path2D();area.moveTo(start,y);
+  for(let j=0;j<=500;j++){const u=j/500,x=start+u*travel,z=y-peak*a*Math.exp(-.85*u)*Math.cos(TAU*(3*u-state.time*.30));j?wave.lineTo(x,z):wave.moveTo(x,z);area.lineTo(x,z)}
+  area.lineTo(start+travel,y);area.closePath();if(state.fill){g.fillStyle=colors.fill;g.fill(area)}
+  g.beginPath();g.moveTo(start,y);g.lineTo(start+travel,y);g.strokeStyle=colors.zero;g.lineWidth=.8;g.stroke();
+  g.strokeStyle=colors.halo;g.lineWidth=4.5;g.stroke(wave);g.strokeStyle=col;g.lineWidth=2.2;g.stroke(wave);
+  if(state.track){const c=Math.floor(cols*.38),u=(c+.5)/cols,bx=start+u*travel,by=y+dy*2,dx=-hh*.075*a*Math.exp(-.85*u)*Math.sin(TAU*(3*u-state.time*.30));g.setLineDash([2,3]);g.beginPath();g.moveTo(bx,by-12);g.lineTo(bx,by+12);g.strokeStyle=col;g.lineWidth=1;g.stroke();g.setLineDash([]);dot(g,bx+dx,by,5,colors.halo);dot(g,bx+dx,by,3.5,col)}
+  g.restore();
+ }
+ function draw(){views.forEach(drawRow)}
+ let announcementTimer;
+ function explain(){const n=state.intensity;let title,body;
+  if(n===0){title='输出归零，调节组停止振动。';body='下方声压波形回到中线，质点回到平衡位置；上方参考组仍保持原来的状态。'}
+  else if(n===REF){title='强度相同，波形高度一致。';body='在相同的组织、频率和传播位置下，两组波形的高度与质点往复幅度一致。'}
+  else if(n<REF){title='幅度更小，波峰间距依然不变。';body='调节组的波形比参考组更低，质点往复幅度更小；声波频率保持一致。'}
+  else{title='幅度变大，波峰间距不变。';body='调节组的波形更高、质点往复幅度更大；两组的波峰间距和运动节奏保持一致。'}
+  $('insight-title').textContent=title;$('insight-description').textContent=body;
+ }
+ function update(immediate=false){
+  const n=state.intensity;slider.value=String(n);slider.style.setProperty('--progress',n+'%');slider.setAttribute('aria-valuetext',`${n}，相对强度`);$('intensity-value').textContent=n;$('row-value').textContent=String(n).padStart(2,'0')+' / 100';
+  $('intensity-ratio').textContent=(n/REF).toFixed(2)+'×';$('amplitude-ratio').textContent=Math.sqrt(n/REF).toFixed(2)+'×';
+  $('variable').setAttribute('aria-label',`调节组：相对强度${n}，声压幅度为参考组的${Math.sqrt(n/REF).toFixed(2)}倍。`);
+  document.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===n)));
+  clearTimeout(announcementTimer);if(immediate)explain();else announcementTimer=setTimeout(explain,180);draw();save();
+ }
+ function playback(){const p=state.paused;$('play').textContent=p?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',p?'继续动画':'暂停动画');$('motion-status').classList.toggle('paused',p);$('motion-status').querySelector('span').textContent=p?'已暂停':'慢速示意';save()}
+ let highlightTimer;
+ const experiment=document.querySelector('.experiment');
+ function highlight(){clearTimeout(highlightTimer);experiment.classList.add('adjusting');highlightTimer=setTimeout(()=>experiment.classList.remove('adjusting'),900)}
+ slider.addEventListener('input',()=>{state.intensity=Number(slider.value);highlight();update()});
+ document.querySelectorAll('[data-value]').forEach(b=>b.addEventListener('click',()=>{state.intensity=Number(b.dataset.value);highlight();update(true)}));
+ $('fill').addEventListener('change',e=>{state.fill=e.target.checked;draw();save()});$('track').addEventListener('change',e=>{state.track=e.target.checked;draw();save()});
+ $('play').addEventListener('click',()=>{state.paused=!state.paused;playback()});
+ $('reset').addEventListener('click',()=>{state.intensity=64;state.time=1.4;state.fill=true;state.track=false;state.paused=reduced.matches;clearTimeout(highlightTimer);experiment.classList.remove('adjusting');$('fill').checked=true;$('track').checked=false;playback();update(true)});
+ function onReduced(){if(reduced.matches){state.paused=true;playback()}}reduced.addEventListener('change',onReduced);
+ const observer=new ResizeObserver(()=>{views.forEach(resize);draw()});views.forEach(v=>observer.observe(v.canvas));views.forEach(resize);
+ let previous,raf;function tick(now){if(previous!==undefined&&!state.paused&&!document.hidden)state.time+=Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden)draw();raf=requestAnimationFrame(tick)}
+ $('fill').checked=state.fill;$('track').checked=state.track;playback();update(true);raf=requestAnimationFrame(tick);
+ const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();reduced.removeEventListener('change',onReduced);window.removeEventListener('pagehide',onPageHide);clearTimeout(announcementTimer);clearTimeout(highlightTimer)};
+}
+
+function mountDuty(){
+ 'use strict';
+ const key='cs05.formal.duty.v001',slider=$('duty-input');
+ const state={duty:50,wave:true,paused:reduced.matches,time:.6};
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Number.isFinite(s.duty)&&s.duty>=0&&s.duty<=100&&Number.isFinite(s.time)&&s.time>=0)Object.assign(state,{duty:Math.round(s.duty/5)*5,wave:!!s.wave,paused:reduced.matches||!!s.paused,time:s.time})}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ const c={tissue:'#dce8d8',grid:'#becfbb',dot:'#698a72',zero:'#819a86',ref:'#246344',variable:'#a64e28',sage:'#a4c59b',orange:'#eaa679',coupling:'#829e87',white:'#fcfdf9',muted:'#adc2af',inactive:'#35524b'};
+ const views=[{canvas:$('duty-reference'),ref:true},{canvas:$('duty-variable'),ref:false}];
+ for(const v of views){v.g=v.canvas.getContext('2d');if(!v.g){$('insight-title').textContent='当前浏览器未能启用动画画布';slider.disabled=true;$('play').disabled=true;return ()=>{}}}
+ const phase=t=>((t%1)+1)%1;
+ const gate=(t,d)=>d===100?1:d===0?0:Number(phase(t)<d/100);
+ function dot(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+ function box(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function resize(v){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}
+ function drawRow(v){
+  const {g,w,h}=v;if(!w||!h)return;g.clearRect(0,0,w,h);
+  const d=v.ref?100:state.duty,t=state.time/4,on=gate(t,d),col=v.ref?c.ref:c.variable,light=v.ref?c.sage:c.orange;
+  const x0=32,start=x0+8,travel=w-start-10,mid=h*.54,hh=h*.62,amp=hh*.34;
+  // Both groups share phase, carrier frequency, amplitude and speed. Only emission time changes.
+  // Retarded time keeps already-emitted sections moving after the source switches off.
+  const retarded=u=>t-u*1.15;
+  box(g,2,mid-hh*.30,19,hh*.60,4,on?light:c.inactive);box(g,21,mid-hh*.20,11,hh*.40,2,c.coupling);
+  box(g,x0,mid-hh/2,w-x0-1,hh,10,c.tissue);
+  g.save();g.beginPath();g.roundRect(x0,mid-hh/2,w-x0-1,hh,10);g.clip();
+  const cols=Math.max(25,Math.min(64,Math.floor(travel/10)));
+  for(let row=-2;row<=2;row++){
+   const y=mid+row*hh*.17;g.beginPath();g.moveTo(start,y);g.lineTo(start+travel,y);g.strokeStyle=c.grid;g.lineWidth=.7;g.stroke();
+   for(let j=0;j<cols;j++){const u=(j+.5)/cols,q=retarded(u),dx=Math.min(hh*.07,travel*.006)*gate(q,d)*Math.sin(TAU*10*q);dot(g,start+u*travel+dx,y,1.8,c.dot)}
+  }
+  if(state.wave){
+   const wave=new Path2D(),area=new Path2D();area.moveTo(start,mid);
+   for(let j=0;j<=800;j++){const u=j/800,q=retarded(u),x=start+u*travel,y=mid-amp*gate(q,d)*Math.cos(TAU*10*q);j?wave.lineTo(x,y):wave.moveTo(x,y);area.lineTo(x,y)}
+   area.lineTo(start+travel,mid);area.closePath();g.fillStyle=v.ref?'rgba(36,99,68,.16)':'rgba(166,78,40,.17)';g.fill(area);
+   g.beginPath();g.moveTo(start,mid);g.lineTo(start+travel,mid);g.strokeStyle=c.zero;g.lineWidth=.7;g.stroke();g.strokeStyle=c.white;g.lineWidth=4;g.stroke(wave);g.strokeStyle=col;g.lineWidth=1.8;g.stroke(wave);
+  }
+  g.restore();g.font='10px "Microsoft YaHei",sans-serif';g.fillStyle=on?light:c.muted;g.textAlign='left';g.fillText(on?'声源 · 发声':'声源 · 间歇',2,h-2);g.textAlign='right';g.fillStyle=c.muted;g.fillText('声波向右 →',w-2,h-2);
+ }
+ function draw(){views.forEach(drawRow);const p=phase(state.time/4)*100;document.querySelectorAll('.duty-cursor').forEach(el=>el.style.left=`calc(${p}% - 1px)`)}
+ let highlightTimer,announcementTimer;
+ function explain(){const d=state.duty;let title,body;
+  if(d===0){title='没有发声，平均输入归零。';body='调节组不再发出声波；上方连续组仍保持原来的输出。这里展示新设置下的状态。'}
+  else if(d===100){title='间歇消失，变成连续发声。';body='两组都持续发声，波形高度、波峰间距与平均声能输入一致。'}
+  else{title=d===50?'发声一半，间歇一半。':`每轮发声 ${d}%，间歇 ${100-d}%。`;body='发声段变短，不代表这段声波变弱。发声时的波形高度与波峰间距保持不变；平均输入减少也不等于完全不产热。'}
+  $('insight-title').textContent=title;$('insight-description').textContent=body;
+ }
+ function update(immediate=false){const d=state.duty;slider.value=d;slider.style.setProperty('--progress',d+'%');slider.setAttribute('aria-valuetext',`占空比${d}%，发声${d}%，间歇${100-d}%`);
+  $('duty-value').textContent=d;$('duty-row-value').textContent=d;$('duty-on').style.width=d+'%';$('duty-cycle-label').textContent=`发声 ${d}% · 间歇 ${100-d}%`;
+  document.querySelector('.variable-cycle').setAttribute('aria-label',`调节组：发声${d}%，间歇${100-d}%`);$('duty-variable').setAttribute('aria-label',`调节组：占空比${d}%，发声期间强度与参考组相同，声波分段向右传播。`);
+  $('duty-energy-value').textContent=d+'%';$('duty-energy-fill').style.width=d+'%';document.querySelectorAll('[data-duty]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.duty)===d)));
+  clearTimeout(announcementTimer);if(immediate)explain();else announcementTimer=setTimeout(explain,180);draw();save();
+ }
+ function playback(){const p=state.paused;$('play').textContent=p?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',p?'继续动画':'暂停动画');$('motion-status').classList.toggle('paused',p);$('motion-status').querySelector('span').textContent=p?'已暂停':'慢速示意';save()}
+ const experiment=$('experiment');
+ function change(d){state.duty=d;state.time=.6;clearTimeout(highlightTimer);experiment.classList.add('adjusting');highlightTimer=setTimeout(()=>experiment.classList.remove('adjusting'),900);update()}
+ slider.addEventListener('input',()=>change(Number(slider.value)));document.querySelectorAll('[data-duty]').forEach(b=>b.addEventListener('click',()=>change(Number(b.dataset.duty))));
+ $('duty-wave').checked=state.wave;$('duty-wave').addEventListener('change',e=>{state.wave=e.target.checked;draw();save()});$('play').addEventListener('click',()=>{state.paused=!state.paused;playback()});
+ $('reset').addEventListener('click',()=>{Object.assign(state,{duty:50,wave:true,paused:reduced.matches,time:.6});$('duty-wave').checked=true;clearTimeout(highlightTimer);experiment.classList.remove('adjusting');playback();update(true)});
+ function onReduced(){if(reduced.matches){state.paused=true;playback()}}reduced.addEventListener('change',onReduced);
+ const observer=new ResizeObserver(()=>{views.forEach(resize);draw()});views.forEach(v=>observer.observe(v.canvas));views.forEach(resize);
+ let previous,raf;function tick(now){if(previous!==undefined&&!state.paused&&!document.hidden)state.time+=Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden)draw();raf=requestAnimationFrame(tick)}
+ playback();update(true);raf=requestAnimationFrame(tick);const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();reduced.removeEventListener('change',onReduced);window.removeEventListener('pagehide',onPageHide);clearTimeout(highlightTimer);clearTimeout(announcementTimer)};
+}
+
+function mountPulse(){
+ 'use strict';
+ const key='cs05.formal.pulse.v001',slider=$('pulse-input');
+ const state={frequency:30,wave:true,paused:reduced.matches,time:.6};
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Number.isFinite(s.frequency)&&s.frequency>=10&&s.frequency<=50&&Number.isFinite(s.time)&&s.time>=0)Object.assign(state,{frequency:Math.round(s.frequency/10)*10,wave:!!s.wave,paused:reduced.matches||!!s.paused,time:s.time})}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ const c={tissue:'#dce8d8',grid:'#becfbb',dot:'#698a72',zero:'#819a86',ref:'#246344',variable:'#a64e28',sage:'#a4c59b',orange:'#eaa679',coupling:'#829e87',white:'#fcfdf9',muted:'#adc2af',inactive:'#35524b'};
+ const views=[{canvas:$('pulse-reference'),ref:true},{canvas:$('pulse-variable'),ref:false}];
+ for(const v of views){v.g=v.canvas.getContext('2d');if(!v.g){$('insight-title').textContent='当前浏览器未能启用动画画布';slider.disabled=true;$('play').disabled=true;return ()=>{}}}
+ const phase=t=>((t%1)+1)%1;
+ const gate=(t,f)=>Number(phase(t*f)<.5);
+ function dot(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+ function box(g,x,y,w,h,r,color){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill()}
+ function resize(v){const b=v.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);v.w=b.width;v.h=b.height;v.canvas.width=Math.round(b.width*dpr);v.canvas.height=Math.round(b.height*dpr);v.g.setTransform(dpr,0,0,dpr,0,0)}
+ function drawRow(v){
+  const {g,w,h}=v;if(!w||!h)return;g.clearRect(0,0,w,h);
+  const f=v.ref?10:state.frequency,t=state.time/40,on=gate(t,f),col=v.ref?c.ref:c.variable,light=v.ref?c.sage:c.orange;
+  const x0=32,start=x0+8,travel=w-start-10,mid=h*.54,hh=h*.62,amp=hh*.34;
+  // Both groups share phase, carrier frequency, amplitude and speed. Duty stays 50%; pulse repetition changes and pulse duration varies inversely.
+  // Retarded time keeps already-emitted sections moving after the source switches off.
+  const retarded=u=>t-u*.1;
+  box(g,2,mid-hh*.30,19,hh*.60,4,on?light:c.inactive);box(g,21,mid-hh*.20,11,hh*.40,2,c.coupling);
+  box(g,x0,mid-hh/2,w-x0-1,hh,10,c.tissue);
+  g.save();g.beginPath();g.roundRect(x0,mid-hh/2,w-x0-1,hh,10);g.clip();
+  const cols=Math.max(25,Math.min(64,Math.floor(travel/10)));
+  for(let row=-2;row<=2;row++){
+   const y=mid+row*hh*.17;g.beginPath();g.moveTo(start,y);g.lineTo(start+travel,y);g.strokeStyle=c.grid;g.lineWidth=.7;g.stroke();
+   for(let j=0;j<cols;j++){const u=(j+.5)/cols,q=retarded(u),dx=Math.min(hh*.07,travel*.006)*gate(q,f)*Math.sin(TAU*200*q);dot(g,start+u*travel+dx,y,1.8,c.dot)}
+  }
+  if(state.wave){
+   const wave=new Path2D(),area=new Path2D();area.moveTo(start,mid);
+   for(let j=0;j<=800;j++){const u=j/800,q=retarded(u),x=start+u*travel,y=mid-amp*gate(q,f)*Math.cos(TAU*200*q);j?wave.lineTo(x,y):wave.moveTo(x,y);area.lineTo(x,y)}
+   area.lineTo(start+travel,mid);area.closePath();g.fillStyle=v.ref?'rgba(36,99,68,.16)':'rgba(166,78,40,.17)';g.fill(area);
+   g.beginPath();g.moveTo(start,mid);g.lineTo(start+travel,mid);g.strokeStyle=c.zero;g.lineWidth=.7;g.stroke();g.strokeStyle=c.white;g.lineWidth=4;g.stroke(wave);g.strokeStyle=col;g.lineWidth=1.8;g.stroke(wave);
+  }
+  g.restore();g.font='10px "Microsoft YaHei",sans-serif';g.fillStyle=on?light:c.muted;g.textAlign='left';g.fillText(on?'声源 · 发声':'声源 · 间歇',2,h-2);g.textAlign='right';g.fillStyle=c.muted;g.fillText('声波向右 →',w-2,h-2);
+ }
+ function draw(){views.forEach(drawRow);const p=phase(state.time/4)*100;document.querySelectorAll('.pulse-cursor').forEach(el=>el.style.left=`calc(${p}% - 1px)`)}
+ let highlightTimer,announcementTimer;
+ const duration=f=>500/f;
+ function ms(f){const n=duration(f);return n===Number(n.toFixed(1))?String(n):'≈'+n.toFixed(1)}
+ function explain(){const f=state.frequency;
+  $('insight-title').textContent=f===10?'重复节奏相同，两组声波对齐。':'次数更多，每次更短；总发声时间相同。';
+  $('insight-description').textContent=f===10?'两组都每秒重复10次，每次发声50毫秒；占空比、发声时强度与声波内部频率均相同。':'脉冲频率决定整段声波重复得多快；声波频率决定一段里面振动得多快。这一站只改变前者。';
+ }
+ function update(immediate=false){const f=state.frequency;slider.value=f;slider.style.setProperty('--progress',((f-10)/40*100)+'%');slider.setAttribute('aria-valuetext',`每秒重复${f}次，占空比固定50%`);
+  $('pulse-value').textContent=f;$('pulse-row-value').textContent=f;
+  $('pulse-segments').replaceChildren(...Array.from({length:f/10},()=>document.createElement('span')));
+  $('pulse-window-label').textContent=`${f/10} 次 · 每次 ${ms(f)} ms`;
+  $('pulse-variable-window').setAttribute('aria-label',`100毫秒内发声${f/10}次，每次${ms(f)}毫秒，累计发声50毫秒`);
+  $('pulse-variable').setAttribute('aria-label',`调节组：每秒重复${f}次，占空比50%。每段声波更短，内部振动频率保持不变。`);
+  $('pulse-duration').replaceChildren(document.createTextNode(ms(f)),Object.assign(document.createElement('small'),{textContent:' ms'}));
+  document.querySelectorAll('[data-pulse]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pulse)===f)));
+  clearTimeout(announcementTimer);if(immediate)explain();else announcementTimer=setTimeout(explain,180);draw();save();
+ }
+ function playback(){const p=state.paused;$('play').textContent=p?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',p?'继续动画':'暂停动画');$('motion-status').classList.toggle('paused',p);$('motion-status').querySelector('span').textContent=p?'已暂停':'慢速示意';save()}
+ const experiment=$('experiment');
+ function change(f){state.frequency=f;state.time=.6;clearTimeout(highlightTimer);experiment.classList.add('adjusting');highlightTimer=setTimeout(()=>experiment.classList.remove('adjusting'),900);update()}
+ slider.addEventListener('input',()=>change(Number(slider.value)));document.querySelectorAll('[data-pulse]').forEach(b=>b.addEventListener('click',()=>change(Number(b.dataset.pulse))));
+ $('pulse-wave').checked=state.wave;$('pulse-wave').addEventListener('change',e=>{state.wave=e.target.checked;draw();save()});$('play').addEventListener('click',()=>{state.paused=!state.paused;playback()});
+ $('reset').addEventListener('click',()=>{Object.assign(state,{frequency:30,wave:true,paused:reduced.matches,time:.6});$('pulse-wave').checked=true;clearTimeout(highlightTimer);experiment.classList.remove('adjusting');playback();update(true)});
+ function onReduced(){if(reduced.matches){state.paused=true;playback()}}reduced.addEventListener('change',onReduced);
+ const observer=new ResizeObserver(()=>{views.forEach(resize);draw()});views.forEach(v=>observer.observe(v.canvas));views.forEach(resize);
+ let previous,raf;function tick(now){if(previous!==undefined&&!state.paused&&!document.hidden)state.time+=Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden)draw();raf=requestAnimationFrame(tick)}
+ playback();update(true);raf=requestAnimationFrame(tick);const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);observer.disconnect();reduced.removeEventListener('change',onReduced);window.removeEventListener('pagehide',onPageHide);clearTimeout(highlightTimer);clearTimeout(announcementTimer)};
+}
+
+function mountCompare(){
+ 'use strict';
+ const key='cs05.formal.compare.v001',state={a:{f:10,d:50},b:{f:30,d:50},active:'b',paused:reduced.matches,time:.6};
+ const valid=g=>g&&Number.isInteger(g.f)&&g.f>=10&&g.f<=50&&g.f%10===0&&Number.isInteger(g.d)&&g.d>=0&&g.d<=100&&g.d%5===0;
+ try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&valid(s.a)&&valid(s.b)&&Number.isFinite(s.time)&&s.time>=0){state.a={f:s.a.f,d:s.a.d};state.b={f:s.b.f,d:s.b.d};state.active=s.active==='a'?'a':'b';state.paused=reduced.matches||!!s.paused;state.time=s.time}}catch{}
+ function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
+ function ms(n){return (n===Number(n.toFixed(1))?String(n):'≈'+n.toFixed(1))+' ms'}
+ function draw(){const p=(state.time%4)/4*100;document.querySelectorAll('.block-cursor').forEach(el=>el.style.left=`calc(${p}% - 1px)`)}
+ function row(id){const {f,d}=state[id],container=$('block-segments-'+id);container.replaceChildren();
+  // Rectangles describe source ON time, not the individual acoustic oscillations.
+  // At 100%, merge adjacent ON periods so no artificial OFF gaps appear.
+  const count=d===100?1:f/10;
+  for(let j=0;j<count;j++){const segment=document.createElement('span'),on=document.createElement('i');on.style.setProperty('--on-width',d+'%');segment.append(on);container.append(segment)}
+  $('block-label-'+id).textContent=d===100?'连续输出 · 100%':d===0?'没有发声 · 0%':`${f} 次/秒 · ${d}%`;
+  $('block-on-'+id).textContent=d===100?'持续':ms(10*d/f);$('block-off-'+id).textContent=d===0?'持续':ms(10*(100-d)/f);$('block-total-'+id).textContent=d;
+  $('block-track-'+id).setAttribute('aria-label',`${id.toUpperCase()}组：${d===100?'连续发声':d===0?'没有发声':`100毫秒内发声${f/10}次，每次${ms(10*d/f)}`}，累计发声${d}毫秒。`);
+ }
+ let announceTimer,flashTimer;
+ function explain(){const a=state.a,b=state.b;let title,body;
+  if(a.d===b.d){
+   if(a.d===0){title='两组都没有发声。';body='占空比为0%，方块全部消失。重复频率作为预设保留，当前没有实际发声节奏。'}
+   else if(a.d===100){title='两组都是连续发声。';body='没有间歇，方块连成完整一条。重复频率作为预设保留，当前没有实际开停。'}
+   else if(a.f===b.f){title='两个参数相同，方块完全对齐。';body='两组每次发声、每次间歇和累计发声时间一致。试着只改变其中一个参数。'}
+   else{title='次数不同，发声总时间相同。';body='相同占空比下，重复越密，每次发声越短。两组累计发声时间相同，平均声能输入也相同。'}
+  }else{
+   const more=a.d>b.d?'A':'B';title=a.f===b.f?'节奏相同，发声占比不同。':'两个参数都在变，分开观察次数和宽度。';
+   body=`这100毫秒内，A组发声${a.d}毫秒，B组发声${b.d}毫秒。发声时强度相同，${more}组的平均声能输入更多；这不直接代表温升或作用效果。`;
+   if([a.d,b.d].some(d=>d===0||d===100))body+=' 0%没有发声，100%连续发声，对应组的重复频率仅为预设。';
+  }
+  $('insight-title').textContent=title;$('insight-description').textContent=body;
+ }
+ function update(immediate=false){row('a');row('b');const g=state[state.active];
+  document.querySelector('.compare-dials').dataset.active=state.active;
+  document.querySelectorAll('[data-group]').forEach(b=>{const selected=b.dataset.group===state.active;b.setAttribute('aria-pressed',String(selected));const hint=b.querySelector('span');if(hint)hint.textContent=selected?'正在调节':'点击调节'});
+  for(const id of ['a','b'])$('block-row-'+id).classList.toggle('selected',id===state.active);
+  $('block-frequency').value=g.f;$('block-duty').value=g.d;$('block-frequency').style.setProperty('--progress',((g.f-10)/40*100)+'%');$('block-duty').style.setProperty('--progress',g.d+'%');
+  $('block-frequency').setAttribute('aria-label',`${state.active.toUpperCase()}组脉冲频率`);$('block-frequency').setAttribute('aria-valuetext',`${g.f}次每秒${g.d===0||g.d===100?'，当前无开停，仅保留预设':''}`);$('block-duty').setAttribute('aria-label',`${state.active.toUpperCase()}组占空比`);$('block-duty').setAttribute('aria-valuetext',`${g.d}%`);
+  $('block-frequency-value').replaceChildren(document.createTextNode(g.f+' '),Object.assign(document.createElement('small'),{textContent:'次/秒'}));$('block-duty-value').replaceChildren(document.createTextNode(g.d+' '),Object.assign(document.createElement('small'),{textContent:'%'}));
+  clearTimeout(announceTimer);if(immediate)explain();else announceTimer=setTimeout(explain,180);draw();save();
+ }
+ function playback(){const p=state.paused;$('play').textContent=p?'▶ 继续':'Ⅱ 暂停';$('play').setAttribute('aria-label',p?'继续时间游标':'暂停时间游标');$('motion-status').classList.toggle('paused',p);$('motion-status').querySelector('span').textContent=p?'已暂停':'慢速时间游标';save()}
+ function flash(){clearTimeout(flashTimer);document.querySelectorAll('.block-row').forEach(r=>r.classList.remove('flashing'));const el=$('block-row-'+state.active);el.classList.add('flashing');flashTimer=setTimeout(()=>el.classList.remove('flashing'),900)}
+ document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{state.active=b.dataset.group;update(true)}));
+ $('block-frequency').addEventListener('input',e=>{state[state.active].f=Number(e.target.value);flash();update()});$('block-duty').addEventListener('input',e=>{state[state.active].d=Number(e.target.value);flash();update()});
+ document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{const rhythm=b.dataset.example==='rhythm';state.a=rhythm?{f:10,d:50}:{f:20,d:20};state.b=rhythm?{f:30,d:50}:{f:20,d:60};state.active='b';state.time=.6;update(true)}));
+ $('block-match').addEventListener('click',()=>{state.b={...state.a};state.active='b';update(true)});
+ $('play').addEventListener('click',()=>{state.paused=!state.paused;playback()});$('reset').addEventListener('click',()=>{Object.assign(state,{a:{f:10,d:50},b:{f:30,d:50},active:'b',paused:reduced.matches,time:.6});clearTimeout(flashTimer);document.querySelectorAll('.block-row').forEach(r=>r.classList.remove('flashing'));playback();update(true)});
+ function onReduced(){if(reduced.matches){state.paused=true;playback()}}reduced.addEventListener('change',onReduced);
+ let previous,raf;function tick(now){if(previous!==undefined&&!state.paused&&!document.hidden)state.time+=Math.min((now-previous)/1000,.05);previous=now;if(!state.paused&&!document.hidden)draw();raf=requestAnimationFrame(tick)}
+ playback();update(true);raf=requestAnimationFrame(tick);const onPageHide=()=>save();window.addEventListener('pagehide',onPageHide);
+ return ()=>{save();cancelAnimationFrame(raf);reduced.removeEventListener('change',onReduced);window.removeEventListener('pagehide',onPageHide);clearTimeout(announceTimer);clearTimeout(flashTimer)};
+}
+
+function mountGuidance(id){
+ const scene=$('scene');
+ const descriptions={
+  mechanical:['左右拖动“振动幅度”。','看橙色质点和绿色波形怎样变化。'],
+  cavitation:['拖动“声压起伏”，看气泡胀缩。','再点“骤然塌陷”，拖动进度慢慢看。'],
+  thermal:['拖动“声能输入”，让演示运行一会儿。','再点“停止声能输入”，观察颜色与曲线。'],
+  frequency:['拖动“频率”，对比上下两组。','点“先看次数”或“进入组织”切换画面。'],
+  intensity:['拖动“相对强度”，看下方橙色波形。','上方参考组固定，方便对比。'],
+  duty:['拖动“占空比”，看发声段长短。','发声时一样强，改变的是发声时间比例。'],
+  pulse:['拖动“脉冲频率”，看声波段落的数量。','两组占空比都为50%，对比每段时长。'],
+  compare:['先点 A 组或 B 组，再拖动两只滑块。','对比方块数量、宽度和累计发声时间。']
+ };
+ function hint(){let lines=descriptions[id];if(id==='cavitation'&&scene.querySelector('[data-mode=collapse][aria-pressed=true]'))lines=['左右拖动“观察进度”，慢看塌陷过程。','也可以点播放，完整看一次。'];const note=scene.querySelector('.hero-note');if(note){const badge=document.createElement('b');badge.className='first-step';badge.textContent='先试一步';note.replaceChildren(badge,document.createTextNode(lines[0]),document.createElement('br'),document.createTextNode(lines[1]))}}
+ hint();scene.addEventListener('click',hint);
+ scene.querySelectorAll('input[type=range]').forEach(input=>{input.setAttribute('aria-describedby',((input.getAttribute('aria-describedby')||'')+' guide-drag-instructions').trim())});
+ function labelBefore(target,text){if(!target)return;const p=document.createElement('p');p.className='choice-tip';p.textContent=text;target.before(p)}
+ labelBefore(scene.querySelector('.mode-picker'),'点选按钮，切换观察方式');labelBefore(scene.querySelector('.presets'),'点选快捷值，也能直接调节');
+ labelBefore(scene.querySelector('.cooling-picker'),'点选一种散热条件');
+ if(scene.querySelector('.stage-footer input[type=checkbox]')){const p=document.createElement('p');p.className='check-tip';p.textContent='小方框可点选，控制图层显示。';scene.querySelector('.stage-footer').after(p)}
+ scene.querySelectorAll('.block-dial label').forEach(label=>{const s=document.createElement('span');s.className='guide-inline-hint';s.textContent='↔ 左右拖动';label.append(s)});
+ return ()=>scene.removeEventListener('click',hint);
+}
+
+function setupGuidance(){
+ const welcome=$('welcome-guide'),layer=$('tour-layer'),bubble=$('tour-bubble'),spot=$('tour-spotlight');
+ let hasStarted=false;
+ let step=0,target=null,timer=0,positionFrame=0,baseline=0,originFocus=null,dragging=false;
+ function clearTarget(){if(target){target.removeAttribute('data-tour-target');target.removeAttribute('aria-details')}target=null}
+ function stop(focus=true){clearTimeout(timer);step=0;layer.hidden=true;clearTarget();$('tour-directory-note')?.remove();if(focus)$('guide-open').focus({preventScroll:true})}
+ function openGuide(){if(step)stop(false);originFocus=document.activeElement;$('welcome-start').textContent=hasStarted?'重新体验引导 →':'跟着操作一次 →';welcome.showModal()}
+ function closeWelcome(){welcome.close()}
+ function position(){
+  positionFrame=0;if(!step||layer.hidden||!target?.isConnected)return;
+  const r=target.getBoundingClientRect(),w=innerWidth,h=innerHeight,pad=6;
+  const left=Math.max(3,r.left-pad),top=Math.max(3,r.top-pad),right=Math.min(w-3,r.right+pad),bottom=Math.min(h-3,r.bottom+pad);
+  Object.assign(spot.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:Math.max(0,bottom-top)+'px'});
+  const b=bubble.getBoundingClientRect(),gap=18,edge=12;
+  let x=Math.max(edge,Math.min(w-b.width-edge,left)),y;
+  const dock=document.querySelector('.dial'),dockTop=w<=800&&step===2&&dock?dock.getBoundingClientRect().top:h;
+  const limit=Math.min(h,dockTop)-edge;
+  if(bottom+gap+b.height<=limit)y=bottom+gap;
+  else if(top-gap-b.height>=edge)y=top-gap-b.height;
+  else if(left-gap-b.width>=edge){x=left-gap-b.width;y=Math.max(edge,Math.min(h-b.height-edge,top))}
+  else if(right+gap+b.width<=w-edge){x=right+gap;y=Math.max(edge,Math.min(h-b.height-edge,top))}
+  else y=Math.max(edge,Math.min(limit-b.height,top-b.height-gap));
+  Object.assign(bubble.style,{left:x+'px',top:y+'px'});
+ }
+ function queuePosition(){if(!positionFrame)positionFrame=requestAnimationFrame(position)}
+ function scrollTarget(){if(!target)return;const r=target.getBoundingClientRect();if(step===2)window.scrollTo({top:Math.max(0,scrollY+r.top-(innerHeight<650?16:65)),behavior:'instant'});else if(step>=3)window.scrollTo({top:0,behavior:'instant'});else if(innerWidth>800&&(r.bottom>innerHeight-20||r.top<10))window.scrollTo({top:Math.max(0,scrollY+r.top-100),behavior:'instant'})}
+ function show(n){
+  clearTimeout(timer);clearTarget();step=n;layer.hidden=false;
+  const mobile=innerWidth<=800;
+  target=n===1?document.querySelector('#scene .dial'):n===2?$('medium'):n===3?(mobile?$('directory-open'):$('route')):$('guide-open');
+  if(!target){stop();return}
+  target.dataset.tourTarget='true';target.setAttribute('aria-details','tour-bubble');
+  $('tour-count').textContent=n===4?'操作引导 · 已完成':`操作引导 · 0${n} / 03`;
+  $('tour-title').textContent=['','试着左右拖动这个圆点','现在，看这里发生了什么','点目录，探索其他内容','想再来一次，就点这里'][n];
+  $('tour-copy').textContent=n===1?'改变“振动幅度”，看看它会怎样影响图像。也可以选中滑块，用键盘左右方向键调节。':n===2?`你刚刚改变了振动幅度。橙色质点的往复范围随之改变${$('mechanical-wave').checked?'，绿色波形的起伏也跟着变化':''}。质点仍在原位附近运动。`:n===3?(mobile?'点右上角“目录”，再选一页。其余页面也可以拖动参数、切换按钮，边操作边观察。':'点上方任意一个标题，选择你想探索的内容。其余页面也可以拖动参数、切换按钮。'):'右上角“操作指南”里有“重新体验引导”和“查看操作说明”。现在可以自由探索了。';
+  $('tour-next').hidden=![2,4].includes(n);$('tour-next').textContent=n===4?'开始自由探索':'看到了，下一步 →';
+  $('tour-play').hidden=n!==2||$('live')?.classList.contains('paused')!==true;
+  $('tour-wait').hidden=[2,4].includes(n);$('tour-wait').textContent=n===1?'等你动手试一试':'点选后继续';
+  $('tour-skip').textContent=n===4?'关闭':'跳过引导';
+  scrollTarget();position();(n===1?$('amplitude'):n===3?(mobile?$('directory-open'):$('route').querySelector('[data-station]')):bubble).focus({preventScroll:true});
+ }
+ function start(){
+  hasStarted=true;closeWelcome();if($('directory').open)$('directory').close();
+  if(location.hash!=='#mechanical')history.pushState(null,'','#mechanical');renderScene();
+  baseline=Number($('amplitude').value);show(1);
+ }
+ function changed(){return step===1&&Number($('amplitude')?.value)!==baseline}
+ function advance(){if(changed())show(2)}
+ $('welcome-start').onclick=start;$('welcome-close').onclick=$('welcome-skip').onclick=()=>{closeWelcome();(originFocus&&originFocus!==document.body?originFocus:$('guide-open')).focus({preventScroll:true})};
+ welcome.addEventListener('cancel',()=>{setTimeout(()=>$('guide-open').focus({preventScroll:true}),0)});
+ $('guide-open').onclick=openGuide;
+ $('guide-practice').oninput=e=>{$('guide-practice-value').textContent=e.target.value;e.target.style.setProperty('--progress',e.target.value+'%')};
+ $('tour-skip').onclick=()=>stop();
+ $('tour-next').onclick=()=>step===4?stop():show(3);
+ $('tour-play').onclick=()=>{$('play').click();$('tour-play').hidden=true;queuePosition()};
+ document.addEventListener('pointerdown',e=>{if(step===1&&e.target.id==='amplitude'){dragging=true;clearTimeout(timer)}});
+ document.addEventListener('input',e=>{if(step===1&&e.target.id==='amplitude'){clearTimeout(timer);if(!dragging)timer=setTimeout(advance,700)}});
+ document.addEventListener('pointerup',()=>{dragging=false;if(changed())timer=setTimeout(advance,180)});
+ document.addEventListener('pointercancel',()=>{dragging=false});
+ document.addEventListener('keyup',e=>{if(step===1&&e.target.id==='amplitude'&&['ArrowLeft','ArrowRight','Home','End','ArrowUp','ArrowDown'].includes(e.key))advance()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&step&&!$('directory').open){e.preventDefault();stop()}});
+ document.addEventListener('click',e=>{
+  if(step===3&&e.target.closest('#directory-open')){
+   layer.hidden=true;const note=document.createElement('p');note.id='tour-directory-note';note.textContent='引导第 3 步：点选任意一页，开始探索。';$('directory-routes').before(note);
+  }
+  if(step===3&&e.target.closest('#route [data-station],#directory [data-station]'))setTimeout(()=>{$('tour-directory-note')?.remove();show(4)},0);
+ });
+ $('directory').addEventListener('close',()=>{if(step===3){$('tour-directory-note')?.remove();layer.hidden=false;queuePosition()}});
+ window.addEventListener('hashchange',()=>{if(step===1||step===2)stop(false)});
+ window.addEventListener('scroll',queuePosition,{passive:true});window.addEventListener('resize',()=>{if(step===3&&!$('directory').open){clearTarget();target=innerWidth<=800?$('directory-open'):$('route');target.dataset.tourTarget='true';target.setAttribute('aria-details','tour-bubble')}queuePosition()});
+ openGuide();
+}
+
+window.addEventListener('hashchange',renderScene);renderScene();setupGuidance();
+})();
+</script>
+</body>
+</html>
